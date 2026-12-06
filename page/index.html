@@ -1,37 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+
+<html class="m-zhen" lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>普吉公寓市场图表</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>普吉公寓市场图表（中英对照）</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <style>
-/* VOICE work: a buyer's chartbook, calm and exact like a financial paper's graphics desk
-   IDEA an island property chartbook: a deep Andaman-sea title band, then plain white pages of charts and tables
+/* VOICE work: a buyer's chartbook in three editions (Chinese-English, English, Thai), calm and exact like a financial paper's graphics desk
+   IDEA an island property chartbook; in the bilingual edition Chinese leads and English sits beneath in a quieter voice
    PICTURE the divergence: 2026 year-on-year change, buyers' money up vs. visitors, hotel rates and rentals flat or down
    COLOUR Andaman deep #0b3a4e band, white pages, sea #0f7c99 marks, pale sea for comparisons, coral #d9482b for Russian buyers and warnings
-   TYPE Noto Sans SC 700 for titles, 400/500 for text, tabular figures in columns
-   LAYOUT laptop: title and conclusion left, six key figures right, divergence chart across the band; then one section per question with charts side by side; phone: title, chart, figures, sections stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08212c);--ink:light-dark(#0c2531,#e4edf0);--mute:light-dark(#566b74,#9db2ba);--line:light-dark(#dde6e9,#1d3a47);--trk:light-dark(#eef3f5,#0f2f3c);--panel:light-dark(#f5f1e8,#0d2a36);--sea:light-dark(#0f7c99,#4fb8d6);--sea2:light-dark(#a9d3df,#2a6a80);--coral:light-dark(#d9482b,#ff7d5e);--gry:light-dark(#9aa9af,#5d7480);--band:light-dark(#0b3a4e,#05222e)}
+   TYPE Noto Sans SC / Noto Sans / Noto Sans Thai by edition; 700 titles, 400/500 text; secondary language one step smaller in muted ink; tabular figures
+   LAYOUT laptop: title and conclusion left, key figures right, divergence chart across the band; phone: title, chart, figures, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08212c);--ink:light-dark(#0c2531,#e4edf0);--mute:light-dark(#566b74,#9db2ba);--line:light-dark(#dde6e9,#1d3a47);--trk:light-dark(#eef3f5,#0f2f3c);--panel:light-dark(#f5f1e8,#0d2a36);--sea:light-dark(#0f7c99,#4fb8d6);--sea2:light-dark(#a9d3df,#2a6a80);--coral:light-dark(#d9482b,#ff7d5e);--gry:light-dark(#9aa9af,#5d7480);--band:light-dark(#0b3a4e,#05222e);--ff:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--lh:1.65}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+:root.m-en{--ff:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root.m-th{--ff:"Noto Sans Thai","Noto Sans",Tahoma,system-ui,sans-serif;--lh:1.75}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/var(--lh) var(--ff);overflow-x:clip}
 a{color:var(--sea);text-underline-offset:2px}
+.en{display:block;color:var(--mute);font-size:.9em;line-height:1.5;font-weight:400;margin-top:2px}
+.ei{color:var(--mute);font-weight:400;margin-left:.3em}
+.nw{white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .hero{background:var(--band);color:#eef6f8;padding-block:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
 .hero a{color:#8fdcf0}
+.hero .en,.hero .ei{color:#a9c4cc}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"a k" "f f";gap:0 clamp(20px,4vw,56px);align-items:start}
 .ha{grid-area:a}.hk{grid-area:k}.hfig{grid-area:f}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;font-weight:700}
-.lede{font-size:17px;margin:0;max-width:40em;color:#d6e6eb}
+.m-en h1{font-size:clamp(28px,3.8vw,44px);line-height:1.15}
+.m-th h1{font-size:clamp(28px,3.6vw,42px);line-height:1.35;letter-spacing:0}
+h1 .en{font-size:clamp(17px,1.7vw,21px);line-height:1.35;font-weight:500;margin-top:10px;letter-spacing:0}
+.lede{font-size:17px;margin:0 0 12px;max-width:40em;color:#d6e6eb}
+.lede.en{font-size:15px;margin:0;color:#a9c4cc}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0}
 .kpis div{border-top:1px solid #2f6075;padding-top:8px}
-.kpis dt{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-.kpis dd{margin:4px 0 0;font-size:13px;line-height:1.45;color:#b9d0d7}
+.kpis dt{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis dd{margin:4px 0 0;font-size:13px;line-height:1.5;color:#cfe1e6}
+.kpis dd .en{font-size:1em}
 .kpis .neg dt{color:#ff9a80}
 .kpis .pos dt{color:#8fdcf0}
 .hfig{margin:clamp(24px,3vw,40px) 0 0;padding-top:20px;border-top:1px solid #2f6075}
@@ -42,26 +54,32 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.01em;margi
 .hero .use{background:#ff8a6b}
 .hero .sup{background:#8fa5ae}
 nav.toc{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav.toc .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding-block:10px;font-size:14px}
+nav.toc .wrap{display:flex;gap:2px 18px;flex-wrap:wrap;padding-block:8px;font-size:14px}
 nav.toc a{color:var(--ink);text-decoration:none;padding:6px 0}
 nav.toc a:hover,nav.toc a:focus-visible{color:var(--sea);text-decoration:underline}
 @media(min-width:900px){nav.toc{position:sticky;top:0}}
 section{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
 section.alt{background:var(--panel)}
-h2{font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0 0 12px;text-wrap:balance}
-h3{font-size:17px;line-height:1.4;margin:0 0 10px}
-.intro{max-width:46em;margin:0 0 24px}
-.intro p{margin:0 0 10px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(24px,3vw,44px)}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:0 0 14px;text-wrap:balance}
+.m-th h2{line-height:1.45}
+h2 .en{font-size:clamp(15px,1.5vw,18px);font-weight:500;line-height:1.4;margin-top:6px}
+h3{font-size:17px;line-height:1.45;margin:0 0 10px}
+h3 .en{font-size:14px;font-weight:500}
+.intro{max-width:50em;margin:0 0 24px}
+.intro p{margin:0 0 12px}
+.intro p.en{font-size:14.5px;margin:-6px 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(28px,3vw,44px)}
 figure{margin:0}
-figcaption{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.55}
+figcaption{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.6}
+figcaption .en{font-size:1em;margin-top:4px}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 10px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .lg i.dot{border-radius:50%}
-.chart{display:grid;gap:9px}
-.br{display:grid;grid-template-columns:minmax(6.5em,32%) minmax(0,1fr);gap:4px 12px;align-items:center}
-.bl{font-size:14px;line-height:1.35}
-.bl small{display:block;color:var(--mute);font-size:13px}
+.chart{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(7em,34%) minmax(0,1fr);gap:4px 12px;align-items:center}
+.bl{font-size:14px;line-height:1.4}
+.bl .en{font-size:12.5px;margin-top:0}
+.bl small{display:block;color:var(--mute);font-size:12.5px}
 .sub{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:4px 8px;align-items:center}
 .bt{position:relative;height:14px;background:var(--trk);border-radius:2px}
 .bt.thin{height:9px}
@@ -73,356 +91,440 @@ figcaption{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.55}
 .bt.db i.dt{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--bg)}
 .bv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sea{background:var(--sea)}.sea2{background:var(--sea2)}.cor{background:var(--coral)}.gry{background:var(--gry)}
-.tag{display:inline-block;font-size:12px;line-height:1.3;padding:0 5px;margin-left:6px;border-radius:3px;vertical-align:1px;white-space:nowrap;font-weight:400}
+.tag{display:inline-block;font-size:12px;line-height:1.35;padding:0 5px;margin-left:6px;border-radius:3px;vertical-align:1px;white-space:nowrap;font-weight:400}
+.tag .ei{color:inherit;margin-left:.25em}
 .tag.u{background:light-dark(#fbe3dc,#4a2219);color:light-dark(#9b2f18,#ffb4a2)}
 .tag.c{background:light-dark(#e1eff4,#16404f);color:light-dark(#0b5a70,#9fdcef)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
 th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th .en{font-size:12.5px}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+td .en{font-size:12.5px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ok{color:light-dark(#0b6b54,#6fd6b6);font-weight:500;white-space:nowrap}
 .part{color:light-dark(#a35a00,#ffc46b);font-weight:500;white-space:nowrap}
 .verdicts{display:grid;gap:0;margin:0}
 .verdicts div{display:grid;grid-template-columns:minmax(8em,22%) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
 .verdicts dt{font-weight:700}
+.verdicts dt .en{font-size:13px;font-weight:500}
 .verdicts dd{margin:0}
-.callout{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:20px 0 0;max-width:52em}
-.src{columns:2 22em;column-gap:40px;font-size:14px;padding-left:1.1em;margin:0}
-.src li{margin:0 0 6px;break-inside:avoid}
+.verdicts dd p{margin:0}
+.verdicts dd p.en{margin-top:6px;font-size:14.5px}
+.callout{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:24px 0 0;max-width:54em}
+.callout p{margin:0}
+.callout p.en{margin-top:8px;font-size:14.5px}
+.src{columns:2 24em;column-gap:40px;font-size:14px;padding-left:1.1em;margin:0}
+.src li{margin:0 0 8px;break-inside:avoid}
+.src .en{font-size:13px}
 footer{padding-block:28px 40px;font-size:14px;color:var(--mute)}
+footer .en{font-size:1em}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "k"}.hk{margin-top:28px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:minmax(0,1fr)}.verdicts div{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media print{nav.toc{display:none}figure,.br,tr,.verdicts div,.callout,.kpis div{break-inside:avoid}h2,h3{break-after:avoid}section{padding-block:24px}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.firstChild?.textContent||h.textContent).trim():''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-
 <header class="hero">
-  <div class="wrap hgrid">
-    <div class="ha">
-      <h1>俄资撑起成交，2027 年交房潮考验普吉公寓</h1>
-      <p class="lede">2026 年第三季度，外国人在普吉买公寓共 24.36 亿泰铢，同比增长 60.4%，其中俄罗斯买家约占 45%。你朋友转发的 PhuketX 帖子，数字全部属实。但同期全国外国人公寓成交额下降 7.6%；普吉的游客人次、酒店房价都在走弱，未售库存还在增加，2027 年将集中交房。我们的判断：不会崩盘，但会进入“成交靠外资、价格靠折扣”的阶段。买现房或二手，按约 3% 的长租净回报算账。数据截至 2026 年 12 月 5 日。</p>
-    </div>
-    <dl class="kpis hk">
-      <div class="pos"><dt>24.36 亿</dt><dd>普吉外国人公寓过户额（泰铢），2026 年三季度，同比 +60.4%</dd></div>
-      <div class="pos"><dt>44.8%</dt><dd>俄罗斯买家占普吉外国成交额 <span class="tag c">推算</span></dd></div>
-      <div class="neg"><dt>−7.6%</dt><dd>全国外国人公寓过户额，2026 年三季度</dd></div>
-      <div class="neg"><dt>−4.1%</dt><dd>普吉酒店平均房价（ADR），2026 年 1–9 月</dd></div>
-      <div class="neg"><dt>−28%</dt><dd>二手比新盘的每平方米中位价（C9，2025 年 4 月）</dd></div>
-      <div class="neg"><dt>≈3.2%</dt><dd>合法长租的净回报，35㎡、450 万泰铢一居室 <span class="tag c">推算</span></dd></div>
-    </dl>
-    <figure class="hfig" id="f-div">
-      <h3>2026 年同比：买房的钱大增，来住的人和房价没有跟上</h3>
-      <div class="lg"><span><i class="buy"></i>买盘</span><span><i class="use"></i>游客与酒店</span><span><i class="sup"></i>短租供给</span></div>
-      <div class="chart" id="c-div"></div>
-      <figcaption>单位：同比 %；入住率为百分点变化。来源：<a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>、<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报 2026-11-19</a>（过户）；<a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post，TAT 普吉办事处</a>（游客）；<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a>（酒店）；<a href="https://www.airdna.co/vacation-rental-data/app/th/default/phuket/overview">AirDNA</a>（短租房源）。</figcaption>
-    </figure>
-  </div>
+<div class="wrap hgrid">
+<div class="ha">
+<h1><span class="zh">俄资撑起成交，2027 年交房潮考验普吉公寓</span><span class="en" lang="en">Russian money is carrying Phuket condo sales. The 2027 handover wave will test them.</span></h1>
+<p class="lede zh">2026 年第三季度，外国人在普吉买公寓共 24.36 亿泰铢，同比增长 60.4%，其中俄罗斯买家约占 45%。你朋友转发的 PhuketX 帖子，数字全部属实。但同期全国外国人公寓成交额下降 7.6%；普吉的游客人次、酒店房价都在走弱，未售库存还在增加，2027 年将集中交房。我们的判断：不会崩盘，但会进入“成交靠外资、价格靠折扣”的阶段。买现房或二手，按约 3% 的长租净回报算账。数据截至 2026 年 12 月 5 日。</p>
+<p class="lede en" lang="en">In Q3 2026 foreigners spent THB 2.436bn on Phuket condos, up 60.4% year on year, and Russian buyers accounted for about 45%. Every figure in the PhuketX post of 1 December checks out. But nationwide, foreign condo purchases fell 7.6% in the same quarter; Phuket's visitor numbers and hotel rates are weakening, unsold stock is still rising, and a wave of handovers lands in 2027. Our view: no crash, but a market where sales depend on foreign money and prices on discounts. Buy completed or resale units, and judge them on a net long-term rental yield of about 3%. Data as of 5 December 2026.</p>
+
+</div>
+<dl class="kpis hk">
+<div class="pos"><dt><span class="zh">24.36 亿</span></dt><dd><span class="zh">普吉外国人公寓过户额（泰铢），2026 年三季度，同比 +60.4%</span><span class="en" lang="en">Foreign condo transfers in Phuket, Q3 2026, +60.4% y/y</span></dd></div>
+<div class="pos"><dt>44.8%</dt><dd><span class="zh">俄罗斯买家占普吉外国成交额 <span class="tag c">推算 est.</span></span><span class="en" lang="en">Russian share of Phuket's foreign transfer value </span></dd></div>
+<div class="neg"><dt>−7.6%</dt><dd><span class="zh">全国外国人公寓过户额，2026 年三季度</span><span class="en" lang="en">Foreign condo transfers, all of Thailand, Q3 2026</span></dd></div>
+<div class="neg"><dt>−4.1%</dt><dd><span class="zh">普吉酒店平均房价（ADR），2026 年 1–9 月</span><span class="en" lang="en">Phuket hotel average daily rate, Jan–Sep 2026</span></dd></div>
+<div class="neg"><dt>−28%</dt><dd><span class="zh">二手比新盘的每平方米中位价（C9，2025 年 4 月）</span><span class="en" lang="en">Resale vs new-launch median price per sqm (C9, Apr 2025)</span></dd></div>
+<div class="neg"><dt>≈3.2%</dt><dd><span class="zh">合法长租净回报，35㎡、450 万泰铢一居室 <span class="tag c">推算 est.</span></span><span class="en" lang="en">Net yield on a legal long-term let, 35 sqm unit at THB 4.5m </span></dd></div>
+</dl>
+<figure class="hfig" id="f-div">
+<h3><span class="zh">2026 年同比：买房的钱大增，来住的人和房价没有跟上</span><span class="en" lang="en">2026 year on year: buyers' money surged, while visitors and room rates did not follow</span></h3>
+<div class="lg"><span><i class="buy"></i><span class="zh">买盘</span><span class="ei" lang="en">Buying</span></span><span><i class="use"></i><span class="zh">游客与酒店</span><span class="ei" lang="en">Visitors &amp; hotels</span></span><span><i class="sup"></i><span class="zh">短租供给</span><span class="ei" lang="en">Short-let supply</span></span></div>
+<div class="chart" id="c-div"></div>
+<figcaption><span class="zh">单位：同比 %；入住率为百分点。来源：<a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>、<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报 2026-11-19</a>（过户）；<a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post / TAT 普吉</a>（游客）；<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a>（酒店）；<a href="https://www.airdna.co/vacation-rental-data/app/th/default/phuket/overview">AirDNA</a>（短租房源）。</span><span class="en" lang="en">Unit: % y/y; occupancy in percentage points (pt). Sources: <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>, <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath, 19 Nov 2026</a> (transfers); <a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post / TAT Phuket</a> (visitors); <a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a> (hotels); <a href="https://www.airdna.co/vacation-rental-data/app/th/default/phuket/overview">AirDNA</a> (short-let listings).</span></figcaption>
+</figure>
+</div>
 </header>
-
-<nav class="toc" aria-label="章节">
-  <div class="wrap">
-    <a href="#check">核查帖子</a><a href="#buyers">买家</a><a href="#supply">供应</a><a href="#prices">价格</a><a href="#yield">回报</a><a href="#tourism">客流</a><a href="#policy">政策</a><a href="#infra">基建与宏观</a><a href="#risks">风险</a><a href="#watch">2027 观察</a><a href="#verdict">结论</a><a href="#sources">来源</a>
-  </div>
+<nav aria-label="Sections" class="toc">
+<div class="wrap">
+<a href="#check"><span class="zh">核查帖子</span><span class="ei" lang="en">Fact-check</span></a><a href="#buyers"><span class="zh">买家</span><span class="ei" lang="en">Buyers</span></a><a href="#supply"><span class="zh">供应</span><span class="ei" lang="en">Supply</span></a><a href="#prices"><span class="zh">价格</span><span class="ei" lang="en">Prices</span></a><a href="#yield"><span class="zh">回报</span><span class="ei" lang="en">Yields</span></a><a href="#tourism"><span class="zh">客流</span><span class="ei" lang="en">Tourism</span></a><a href="#policy"><span class="zh">政策</span><span class="ei" lang="en">Policy</span></a><a href="#infra"><span class="zh">基建与宏观</span><span class="ei" lang="en">Infrastructure</span></a><a href="#risks"><span class="zh">风险</span><span class="ei" lang="en">Risks</span></a><a href="#watch"><span class="zh">2027 观察</span><span class="ei" lang="en">Watch list</span></a><a href="#verdict"><span class="zh">结论</span><span class="ei" lang="en">Verdict</span></a><a href="#sources"><span class="zh">来源</span><span class="ei" lang="en">Sources</span></a>
+</div>
 </nav>
-
 <main>
 <section id="check">
-  <div class="wrap">
-    <h2>PhuketX 帖子的数字全部属实，“避风港撑起 2027”是媒体解读</h2>
-    <div class="intro"><p>我们逐条比对了 REIC 11 月 16 日发布的第三季度新闻稿，以及泰叻报 11 月 19 日对 REIC 代理所长的采访。REIC 新闻稿只给百分比和排名，泰铢金额出自泰叻报转述的 REIC 口径；普吉的数字是金额，不是套数。帖子最可能直接引用的是《The Nation》11 月 30 日的报道。</p></div>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>#</th><th>帖子说法</th><th>核查结果</th><th>来源</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>俄罗斯买家全国 17.83 亿泰铢，+49.6%，金额排第二</td><td><span class="ok">属实</span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>；<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a></td></tr>
-        <tr><td>2</td><td>普吉外国人过户 24.36 亿，+60.4%；其中俄罗斯 10.91 亿，+80.3%</td><td><span class="ok">属实</span>；俄罗斯约占 44.8% <span class="tag c">推算</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a></td></tr>
-        <tr><td>3</td><td>春武里俄罗斯买家 5.14 亿（+57.3%），超过中国居首</td><td><span class="ok">属实</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a></td></tr>
-        <tr><td>4</td><td>中国 29.20 亿，−36.1%，仍居全国第一</td><td><span class="ok">属实</span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
-        <tr><td>5</td><td>印度 6.69 亿（+66.6%），英国 5.63 亿（+34.6%）</td><td><span class="ok">属实</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a></td></tr>
-        <tr><td>6</td><td>“避风港”需求将支撑 2027 年</td><td><span class="part">部分属实</span>。REIC 把地缘政治列为风险，预测 2027 年全国住宅过户 32.0 万套（−1.5%）、8,712 亿泰铢（−0.7%），没有单独预测外国人需求</td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
-      </tbody>
-    </table></div>
-    <p class="callout">转发时值得补上三点背景：全国外国人公寓过户额第三季度下降 7.6%；普吉的增长有近一半来自单一国籍；REIC 对 2027 年全国住宅市场的预测是小幅下降。</p>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">PhuketX 帖子的数字全部属实，“避风港撑起 2027”是媒体解读</span><span class="en" lang="en">Every figure in the PhuketX post is correct; "safe-haven demand will carry 2027" is media interpretation</span></h2>
+<div class="intro">
+<p class="zh">我们逐条比对了 REIC 11 月 16 日发布的第三季度新闻稿，以及泰叻报 11 月 19 日对 REIC 代理所长的采访。REIC 新闻稿只给百分比和排名，泰铢金额出自泰叻报转述的 REIC 口径；普吉的数字是金额，不是套数。帖子最可能直接引用的是<a href="https://www.nationthailand.com/business/property/40074116">《The Nation》11 月 30 日的报道</a>。</p>
+<p class="en" lang="en">We checked each claim against REIC's Q3 press release of 16 November and Thairath's interview with REIC's acting director on 19 November. REIC's release gives only percentages and rankings; the baht amounts are REIC figures as reported by Thairath. Phuket's figure is a value, not a unit count. The post most likely draws directly on <a href="https://www.nationthailand.com/business/property/40074116">The Nation's report of 30 November</a>.</p>
 
-<section id="buyers" class="alt">
-  <div class="wrap">
-    <h2>俄罗斯买家撑起近一半成交，但其他国籍也增长了约六成</h2>
-    <div class="intro"><p>全国俄罗斯买家的 17.83 亿泰铢中，约 61% 落在普吉 <span class="tag c">推算</span>。普吉占全国外国人公寓成交额的份额，从 2018–2020 年的 4–5% 升到 2026 年三季度的约 17%。REIC 2024–2026 年的新闻稿不再附分府表，所以中间年份只有二手转述，未画入图中。</p></div>
-    <div class="grid2">
-      <figure id="f-nat">
-        <h3>普吉外国人过户额按国籍：2025 年三季度 vs 2026 年三季度</h3>
-        <div class="lg"><span><i class="sea2"></i>2025 年三季度（由增速反推）</span><span><i class="sea"></i>2026 年三季度</span><span><i class="cor"></i>俄罗斯</span></div>
-        <div class="chart" id="c-nat"></div>
-        <figcaption>单位：百万泰铢。2026 年数据来自 <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报引 REIC</a>；2025 年三季度和“其他国籍”为本文推算。</figcaption>
-      </figure>
-      <figure id="f-share">
-        <h3>普吉占全国外国人公寓成交额的份额</h3>
-        <div class="chart" id="c-share"></div>
-        <figcaption>单位：%，均为本文推算 <span class="tag c">推算</span>。分子分母来自 <a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89</a>（2018–2020）和 <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>、泰叻报（2026 年三季度）。</figcaption>
-      </figure>
-      <figure id="f-cr">
-        <h3>全国：中国买家在退，俄罗斯买家二季度见顶</h3>
-        <div class="lg"><span><i class="sea"></i>中国</span><span><i class="cor"></i>俄罗斯</span></div>
-        <div class="chart" id="c-cr"></div>
-        <figcaption>单位：百万泰铢，全国外国人公寓过户额。来源：<a href="https://www.reic.or.th/Upload/260616-PressReleaseREIC-Q1-69-01_33354_1781662138_34489.pdf">REIC PR278</a>（一季度）、<a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289</a>（上半年，二季度由此推算）、<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a>（三季度）。俄罗斯占全国外国成交额的份额从 2025 年的 7.8% 升到 2026 年三季度的 12.6% <span class="tag c">推算</span>。</figcaption>
-      </figure>
-      <figure id="f-why">
-        <h3>谁在买、为什么买</h3>
-        <div class="intro" style="margin:0">
-          <p>2025 年全国：中国买家 4,940 套、185.85 亿泰铢（−30.0%），俄罗斯 1,172 套、47.73 亿（+30.3%）。印度买家户均最大，75.7㎡、690 万泰铢一套；美国买家 2026 年三季度 9.35 亿（+30.4%），在普吉 1.27 亿（+178.9%）。来源：<a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274</a>。</p>
-          <p>普吉每套平均成交价从 2018–2019 年约 498 万泰铢升到 2024 年一季度约 559 万 <span class="tag c">推算</span>，高于全国 2025 年平均 410 万。</p>
-          <p>驱动因素：《The Nation》把俄罗斯买盘归因于冲突下的资产避险。截至 12 月 2 日乌克兰仍无停火 <span class="tag u">未核实</span>；俄罗斯的跨境支付摩擦是现实约束。</p>
-        </div>
-      </figure>
-    </div>
-  </div>
-</section>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th><span class="zh">帖子说法</span><span class="en" lang="en">Claim in the post</span></th><th><span class="zh">核查结果</span><span class="en" lang="en">Verdict</span></th><th><span class="zh">来源</span><span class="en" lang="en">Source</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="zh">俄罗斯买家全国 17.83 亿泰铢，+49.6%，金额排第二</span><span class="en" lang="en">Russian buyers nationwide THB 1.783bn, +49.6%, second by value</span></td><td><span class="ok"><span class="zh">属实</span><span class="ei" lang="en">Correct</span></span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a> · <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>2</td><td><span class="zh">普吉外国人过户 24.36 亿，+60.4%；其中俄罗斯 10.91 亿，+80.3%</span><span class="en" lang="en">Phuket foreign transfers THB 2.436bn, +60.4%; Russians THB 1.091bn, +80.3%</span></td><td><span class="ok"><span class="zh">属实</span><span class="ei" lang="en">Correct</span></span><span class="zh">；俄罗斯约占 44.8% <span class="tag c">推算 est.</span></span><span class="en" lang="en">Russians ≈ 44.8% of the total </span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>3</td><td><span class="zh">春武里俄罗斯买家 5.14 亿（+57.3%），超过中国居首</span><span class="en" lang="en">Chon Buri: Russians THB 514m (+57.3%), now ahead of China</span></td><td><span class="ok"><span class="zh">属实</span><span class="ei" lang="en">Correct</span></span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>4</td><td><span class="zh">中国 29.20 亿，−36.1%，仍居全国第一</span><span class="en" lang="en">China THB 2.920bn, −36.1%, still first nationwide</span></td><td><span class="ok"><span class="zh">属实</span><span class="ei" lang="en">Correct</span></span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
+<tr><td>5</td><td><span class="zh">印度 6.69 亿（+66.6%），英国 5.63 亿（+34.6%）</span><span class="en" lang="en">India THB 669m (+66.6%); UK THB 563m (+34.6%)</span></td><td><span class="ok"><span class="zh">属实</span><span class="ei" lang="en">Correct</span></span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>6</td><td><span class="zh">“避风港”需求将支撑 2027 年</span><span class="en" lang="en">"Safe-haven" demand will support 2027</span></td><td><span class="part"><span class="zh">部分属实</span><span class="ei" lang="en">Partly</span></span><span class="zh">。REIC 把地缘政治列为风险，预测 2027 年全国住宅过户 32.0 万套（−1.5%）、8,712 亿泰铢（−0.7%），没有单独预测外国人需求</span><span class="en" lang="en">REIC lists geopolitics as a risk and forecasts 2027 national housing transfers at 320,000 units (−1.5%) worth THB 871.2bn (−0.7%), with no separate forecast for foreign demand</span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+<p class="zh">转发时值得补上三点背景：全国外国人公寓过户额第三季度下降 7.6%；普吉的增长有近一半来自单一国籍；REIC 对 2027 年全国住宅市场的预测是小幅下降。</p>
+<p class="en" lang="en">Three things worth adding when sharing it: nationwide foreign condo transfers fell 7.6% in Q3; nearly half of Phuket's growth came from one nationality; and REIC forecasts a slight decline in the national housing market in 2027.</p>
 
+</div>
+</div>
+</section>
+<section class="alt" id="buyers">
+<div class="wrap">
+<h2><span class="zh">俄罗斯买家撑起近一半成交，但其他国籍也增长了约六成</span><span class="en" lang="en">Russian buyers account for almost half the value, but other nationalities also grew by about 60%</span></h2>
+<div class="intro">
+<p class="zh">全国俄罗斯买家的 17.83 亿泰铢中，约 61% 落在普吉 <span class="tag c">推算 est.</span>。普吉占全国外国人公寓成交额的份额，从 2018–2020 年的 4–5% 升到 2026 年三季度的约 17%。REIC 2024–2026 年的新闻稿不再附分府表，所以中间年份只有二手转述，未画入图中。</p>
+<p class="en" lang="en">About 61% of the THB 1.783bn Russians spent nationwide went to Phuket . Phuket's share of Thailand's foreign condo value rose from 4–5% in 2018–2020 to about 17% in Q3 2026. REIC's 2024–2026 releases no longer include provincial tables, so the years in between exist only in secondary reports and are left out of the chart.</p>
+
+</div>
+<div class="grid2">
+<figure id="f-nat">
+<h3><span class="zh">普吉外国人过户额按国籍：2025 年三季度 vs 2026 年三季度</span><span class="en" lang="en">Phuket foreign transfer value by nationality, Q3 2025 vs Q3 2026</span></h3>
+<div class="lg"><span><i class="sea2"></i><span class="zh">2025 年三季度（由增速反推）</span><span class="ei" lang="en">Q3 2025, back-calculated</span></span><span><i class="sea"></i><span class="zh">2026 年三季度</span><span class="ei" lang="en">Q3 2026</span></span><span><i class="cor"></i><span class="zh">俄罗斯</span><span class="ei" lang="en">Russia</span></span></div>
+<div class="chart" id="c-nat"></div>
+<figcaption><span class="zh">单位：百万泰铢。2026 年数据来自<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报引 REIC</a>；2025 年三季度和“其他国籍”为本文推算。</span><span class="en" lang="en">Unit: THB million. 2026 data from <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath citing REIC</a>; Q3 2025 and "Other" are our estimates.</span></figcaption>
+</figure>
+<figure id="f-share">
+<h3><span class="zh">普吉占全国外国人公寓成交额的份额</span><span class="en" lang="en">Phuket's share of Thailand's foreign condo transfer value</span></h3>
+<div class="chart" id="c-share"></div>
+<figcaption><span class="zh">单位：%，均为本文推算 <span class="tag c">推算 est.</span>。分子分母来自 <a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89</a>（2018–2020）和 <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>、<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a>（2026 年三季度）。</span><span class="en" lang="en">Unit: %, all our calculations . Sources: <a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89</a> (2018–2020); <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>, <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a> (Q3 2026).</span></figcaption>
+</figure>
+<figure id="f-cr">
+<h3><span class="zh">全国：中国买家在退，俄罗斯买家二季度见顶</span><span class="en" lang="en">Nationwide: Chinese buyers are retreating; Russian buying peaked in Q2</span></h3>
+<div class="lg"><span><i class="sea"></i><span class="zh">中国</span><span class="ei" lang="en">China</span></span><span><i class="cor"></i><span class="zh">俄罗斯</span><span class="ei" lang="en">Russia</span></span></div>
+<div class="chart" id="c-cr"></div>
+<figcaption><span class="zh">单位：百万泰铢，全国外国人公寓过户额。来源：<a href="https://www.reic.or.th/Upload/260616-PressReleaseREIC-Q1-69-01_33354_1781662138_34489.pdf">REIC PR278</a>（一季度）、<a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289</a>（上半年，二季度由此推算）、<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报</a>（三季度）。俄罗斯占全国外国成交额从 2025 年的 7.8% 升到 2026 年三季度的 12.6% <span class="tag c">推算 est.</span>。</span><span class="en" lang="en">Unit: THB million, foreign condo transfers nationwide. Sources: <a href="https://www.reic.or.th/Upload/260616-PressReleaseREIC-Q1-69-01_33354_1781662138_34489.pdf">REIC PR278</a> (Q1), <a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289</a> (H1; Q2 derived from it), <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a> (Q3). Russia's share of national foreign value rose from 7.8% in 2025 to 12.6% in Q3 2026 .</span></figcaption>
+</figure>
+<figure id="f-why">
+<h3><span class="zh">谁在买、为什么买</span><span class="en" lang="en">Who is buying, and why</span></h3>
+<div class="intro" style="margin:0">
+<p class="zh">2025 年全国：中国买家 4,940 套、185.85 亿泰铢（−30.0%），俄罗斯 1,172 套、47.73 亿（+30.3%）。印度买家户均最大，75.7㎡、690 万泰铢一套；美国买家 2026 年三季度 9.35 亿（+30.4%），在普吉 1.27 亿（+178.9%）。来源：<a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274</a>。</p>
+<p class="en" lang="en">Nationwide in 2025: Chinese buyers 4,940 units, THB 18.585bn (−30.0%); Russians 1,172 units, THB 4.773bn (+30.3%). Indian buyers buy the biggest units, 75.7 sqm and THB 6.9m on average; Americans spent THB 935m in Q3 2026 (+30.4%), THB 127m of it in Phuket (+178.9%). Source: <a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274</a>.</p>
+
+<p class="zh">普吉每套平均成交价从 2018–2019 年约 498 万泰铢升到 2024 年一季度约 559 万 <span class="tag c">推算 est.</span>，高于全国 2025 年平均 410 万。</p>
+<p class="en" lang="en">Phuket's average foreign purchase rose from about THB 4.98m in 2018–2019 to about THB 5.59m in Q1 2024 , above the 2025 national average of THB 4.1m.</p>
+
+<p class="zh">驱动因素：《The Nation》把俄罗斯买盘归因于冲突下的资产避险。截至 12 月 2 日乌克兰仍无停火 <span class="tag u">未核实 unverified</span>；俄罗斯的跨境支付摩擦是现实约束。</p>
+<p class="en" lang="en">Drivers: The Nation attributes Russian buying to sheltering assets during the conflict. As of 2 December there was no ceasefire in Ukraine ; cross-border payment friction for Russians is a real constraint.</p>
+
+</div>
+</figure>
+</div>
+</div>
+</section>
 <section id="supply">
-  <div class="wrap">
-    <h2>上市量 2024 年见顶后腰斩又反弹，压力集中在 2027 年交房</h2>
-    <div class="intro"><p>各家顾问口径不同：Knight Frank 只统计西海岸（Mai Khao 至 Rawai），Colliers 统计全岛（2024 年 14,718 套，2025 年 8,372 套，2026 年预计 6,000–8,000 套），REIC 调查口径更宽。不同来源的数字不能相加，但方向一致：2025 年 6 月底未售 10,466 套、价值 880 亿泰铢，月去化率从 2024 年的 7% 降到 2.9%。普吉房地产协会确认 2026 年一季度起去化转弱。</p></div>
-    <div class="grid2">
-      <figure id="f-kf">
-        <h3>西海岸公寓：上市量 2025 年腰斩，销售也在减少</h3>
-        <div class="lg"><span><i class="sea"></i>新上市</span><span><i class="sea2"></i>售出</span></div>
-        <div class="chart" id="c-kf"></div>
-        <figcaption>单位：套。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025 年报</a>、<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-2024-12106.pdf">2024 年报</a>；2023 年由增速反推。2025 年底累计供应 42,061 套。</figcaption>
-      </figure>
-      <figure id="f-zone">
-        <h3>2025 年分区：Bang Tao 供需平衡，Rawai、Cherngtalay、Surin 上市远快于销售</h3>
-        <div class="lg"><span><i class="dot cor"></i>占全年上市 %</span><span><i class="dot sea"></i>占全年销售 %</span></div>
-        <div class="chart" id="c-zone"></div>
-        <figcaption>单位：占西海岸全年合计的百分比。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025 年报</a>。</figcaption>
-      </figure>
-      <figure id="f-inv">
-        <h3>未售库存还在增加，按现速度要三年以上才能消化</h3>
-        <div class="chart" id="c-inv"></div>
-        <figcaption>单位：套。来源：<a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post 引 REIC</a>（2025 年 6 月）；<a href="https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/housing-in-upcountry/io/io-housing-in-phuket-2026">Krungsri</a>（2025 年底）；<a href="https://positioningmag.com/strategic-move/116010">Positioning 引 REIC</a>（2026 年 6 月）。</figcaption>
-      </figure>
-      <figure id="f-pipe">
-        <h3>2026 年下半年计划交付量是上半年实际竣工的约 8.6 倍</h3>
-        <div class="chart" id="c-pipe"></div>
-        <figcaption>单位：套。上半年竣工来源：<a href="https://www.nationthailand.com/business/property/40073080">The Nation 引 CBRE</a>（施工延误，环比 −56.8%）；计划数来自 <a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE 2026 年上半年</a>，原文未能打开。实际大部分会滑到 2027 年；另有 13 家酒店、2,192 间客房计划 2027 年开业（<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9</a>）。</figcaption>
-      </figure>
-    </div>
-    <p class="callout">C9 统计的全岛在售总量持续攀升：2025 年一季度 40,600 套，2025 年 11 月 43,481 套，2026 年 9 月 45,027 套，其中 Bang Tao/Cherngtalay 占 39%。2027 年同一片区的转售和出租房源会同时增加。</p>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">上市量 2024 年见顶后腰斩又反弹，压力集中在 2027 年交房</span><span class="en" lang="en">Launches peaked in 2024, halved, then rebounded; the pressure point is the 2027 handover wave</span></h2>
+<div class="intro">
+<p class="zh">各家顾问口径不同：Knight Frank 只统计西海岸（Mai Khao 至 Rawai），Colliers 统计全岛（2024 年 14,718 套，2025 年 8,372 套，2026 年预计 6,000–8,000 套，<a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post</a>），REIC 调查口径更宽。不同来源的数字不能相加，但方向一致：2025 年 6 月底未售 10,466 套、价值 880 亿泰铢，月去化率从 2024 年的 7% 降到 2.9%。普吉房地产协会确认 2026 年一季度起去化转弱。</p>
+<p class="en" lang="en">Consultants count differently: Knight Frank covers only the west coast (Mai Khao to Rawai), Colliers the whole island (14,718 units in 2024, 8,372 in 2025, 6,000–8,000 forecast for 2026, <a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post</a>), and REIC's survey is wider still. The figures can't be added together, but they point the same way: at end-June 2025 there were 10,466 unsold units worth THB 88bn, and the monthly absorption rate had fallen from 7% in 2024 to 2.9%. The Phuket property association confirms sales have weakened since Q1 2026.</p>
 
-<section id="prices" class="alt">
-  <div class="wrap">
-    <h2>非品牌公寓价格原地踏步，二手中位价比新盘低约三成</h2>
-    <div class="intro"><p>普吉没有官方公寓价格指数。Knight Frank 统计 2025 年全岛新盘均价为每平方米 12.5 万–16 万泰铢，2024 年全年仅涨 0.59%。开发商普遍提供 10–20% 的折扣或赠品 <span class="tag u">未核实</span>。品牌公寓中位价每平方米 18.1 万，比非品牌的 14.1 万高 28%（<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/09/Thailand-Branded-Residences-Market-Review-2026.pdf">C9 2026</a>）。美元兑泰铢从 1 月的 30.91 升到 11 月底约 34.0，美元买家的购买力提高约 10% <span class="tag u">未核实</span>。</p></div>
-    <div class="grid2">
-      <figure id="f-price">
-        <h3>2025 年在售新盘挂牌均价：Bang Tao 已是其他片区的约两倍</h3>
-        <div class="chart" id="c-price"></div>
-        <figcaption>单位：泰铢/㎡，在售挂牌均价，括号内为 2024 年同比。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025 年报</a>。</figcaption>
-      </figure>
-      <figure id="f-nr">
-        <h3>新盘交房后转手，按中位价大约只能卖到七折</h3>
-        <div class="lg"><span><i class="dot sea"></i>新盘中位价</span><span><i class="dot cor"></i>二手中位价</span></div>
-        <div class="chart" id="c-nr"></div>
-        <figcaption>单位：泰铢/㎡，截至 2025 年 4 月 30 日。来源：<a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks 2025 年 5 月</a>。当时二手存量 7,036 套，其中公寓 3,971 套。</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+</div>
+<div class="grid2">
+<figure id="f-kf">
+<h3><span class="zh">西海岸公寓：上市量 2025 年腰斩，销售也在减少</span><span class="en" lang="en">West-coast condos: launches halved in 2025, and sales fell too</span></h3>
+<div class="lg"><span><i class="sea"></i><span class="zh">新上市</span><span class="ei" lang="en">New launches</span></span><span><i class="sea2"></i><span class="zh">售出</span><span class="ei" lang="en">Units sold</span></span></div>
+<div class="chart" id="c-kf"></div>
+<figcaption><span class="zh">单位：套。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>、<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-2024-12106.pdf">2024</a>；2023 年由增速反推。2025 年底累计供应 42,061 套。</span><span class="en" lang="en">Unit: units. Sources: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>, <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-2024-12106.pdf">2024</a>; 2023 back-calculated from growth rates. Cumulative supply at end-2025: 42,061 units.</span></figcaption>
+</figure>
+<figure id="f-zone">
+<h3><span class="zh">2025 年分区：Bang Tao 供需平衡，Rawai、Cherngtalay、Surin 上市远快于销售</span><span class="en" lang="en">By area, 2025: Bang Tao is balanced; Rawai, Cherngtalay and Surin launched far more than they sold</span></h3>
+<div class="lg"><span><i class="dot cor"></i><span class="zh">占全年上市 %</span><span class="ei" lang="en">Share of launches</span></span><span><i class="dot sea"></i><span class="zh">占全年销售 %</span><span class="ei" lang="en">Share of sales</span></span></div>
+<div class="chart" id="c-zone"></div>
+<figcaption><span class="zh">单位：占西海岸全年合计的百分比。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>。</span><span class="en" lang="en">Unit: % of the west-coast annual total. Source: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>.</span></figcaption>
+</figure>
+<figure id="f-inv">
+<h3><span class="zh">未售库存还在增加，按现速度要三年以上才能消化</span><span class="en" lang="en">Unsold stock keeps rising; at today's pace it takes over three years to clear</span></h3>
+<div class="chart" id="c-inv"></div>
+<figcaption><span class="zh">单位：套。来源：<a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post / REIC</a>（2025 年 6 月）；<a href="https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/housing-in-upcountry/io/io-housing-in-phuket-2026">Krungsri</a>（2025 年底）；<a href="https://positioningmag.com/strategic-move/116010">Positioning / REIC</a>（2026 年 6 月）。</span><span class="en" lang="en">Unit: units. Sources: <a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post / REIC</a> (June 2025); <a href="https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/housing-in-upcountry/io/io-housing-in-phuket-2026">Krungsri Research</a> (end-2025); <a href="https://positioningmag.com/strategic-move/116010">Positioning / REIC</a> (June 2026).</span></figcaption>
+</figure>
+<figure id="f-pipe">
+<h3><span class="zh">2026 年下半年计划交付量是上半年实际竣工的约 8.6 倍</span><span class="en" lang="en">Planned H2 2026 handovers are about 8.6 times actual H1 completions</span></h3>
+<div class="chart" id="c-pipe"></div>
+<figcaption><span class="zh">单位：套。上半年竣工：<a href="https://www.nationthailand.com/business/property/40073080">The Nation / CBRE</a>（施工延误，环比 −56.8%）；计划数：<a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE 2026 年上半年</a>（原文未能打开）。实际大部分会滑到 2027 年；另有 13 家酒店、2,192 间客房计划 2027 年开业（<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9</a>）。</span><span class="en" lang="en">Unit: units. H1 completions: <a href="https://www.nationthailand.com/business/property/40073080">The Nation / CBRE</a> (construction delays, −56.8% half on half); planned figures: <a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE H1 2026</a> (original not opened). Most will slip into 2027, when 13 hotels with 2,192 rooms are also due to open (<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9</a>).</span></figcaption>
+</figure>
+</div>
+<div class="callout">
+<p class="zh">C9 统计的全岛在售总量持续攀升：2025 年一季度 40,600 套，2025 年 11 月 43,481 套，2026 年 9 月 45,027 套，其中 Bang Tao/Cherngtalay 占 39%。2027 年同一片区的转售和出租房源会同时增加。</p>
+<p class="en" lang="en">C9's count of units on the market keeps climbing: 40,600 in Q1 2025, 43,481 in November 2025 and 45,027 in September 2026, 39% of them in Bang Tao/Cherngtalay. In 2027 that same area will see more resale and rental listings at once.</p>
 
+</div>
+</div>
+</section>
+<section class="alt" id="prices">
+<div class="wrap">
+<h2><span class="zh">非品牌公寓价格原地踏步，二手中位价比新盘低约三成</span><span class="en" lang="en">Non-branded condo prices are flat; resale medians are about 30% below new launches</span></h2>
+<div class="intro">
+<p class="zh">普吉没有官方公寓价格指数。Knight Frank 统计 2025 年全岛新盘均价为每平方米 12.5 万–16 万泰铢，2024 年全年仅涨 0.59%。开发商普遍提供 10–20% 的折扣或赠品 <span class="tag u">未核实 unverified</span>。品牌公寓中位价每平方米 18.1 万，比非品牌的 14.1 万高 28%（<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/09/Thailand-Branded-Residences-Market-Review-2026.pdf">C9 2026</a>）。美元兑泰铢从 1 月的 30.91 升到 11 月底约 34.0，美元买家的购买力提高约 10% <span class="tag u">未核实 unverified</span>。</p>
+<p class="en" lang="en">Phuket has no official condo price index. Knight Frank puts 2025 new-launch averages at THB 125,000–160,000 per sqm island-wide, after a rise of just 0.59% over 2024. Developers commonly offer 10–20% discounts or freebies . Branded condos have a median of THB 181,000 per sqm, 28% above non-branded at THB 141,000 (<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/09/Thailand-Branded-Residences-Market-Review-2026.pdf">C9 2026</a>). USD/THB rose from 30.91 in January to about 34.0 at end-November, raising dollar buyers' purchasing power by about 10% .</p>
+
+</div>
+<div class="grid2">
+<figure id="f-price">
+<h3><span class="zh">2025 年在售新盘挂牌均价：Bang Tao 已是其他片区的约两倍</span><span class="en" lang="en">2025 asking prices for new condos on sale: Bang Tao is roughly double most other areas</span></h3>
+<div class="chart" id="c-price"></div>
+<figcaption><span class="zh">单位：泰铢/㎡，在售挂牌均价，小字为 2024 年同比。来源：<a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>。</span><span class="en" lang="en">Unit: THB per sqm, average asking price; the small figure is the change on 2024. Source: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>.</span></figcaption>
+</figure>
+<figure id="f-nr">
+<h3><span class="zh">新盘交房后转手，按中位价大约只能卖到七折</span><span class="en" lang="en">Resold after handover, a new unit fetches roughly 70% of the new-launch median</span></h3>
+<div class="lg"><span><i class="dot sea"></i><span class="zh">新盘中位价</span><span class="ei" lang="en">New-launch median</span></span><span><i class="dot cor"></i><span class="zh">二手中位价</span><span class="ei" lang="en">Resale median</span></span></div>
+<div class="chart" id="c-nr"></div>
+<figcaption><span class="zh">单位：泰铢/㎡，截至 2025 年 4 月 30 日。来源：<a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks 2025 年 5 月</a>。当时二手存量 7,036 套，其中公寓 3,971 套。</span><span class="en" lang="en">Unit: THB per sqm, as of 30 April 2025. Source: <a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks, May 2025</a>. Resale stock then: 7,036 units, 3,971 of them condos.</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
 <section id="yield">
-  <div class="wrap">
-    <h2>宣传中的毛回报为 8–10%，合法长租的净回报约 3%</h2>
-    <div class="intro"><p>媒体和开发商常说 8–10%；Knight Frank 2024 年报给出公寓 5–8%，未说明口径；第三方估计 4.86% <span class="tag u">未核实</span>。我们按一套 35㎡、总价 450 万泰铢的公寓测算；各项参数来自市场报价 <span class="tag u">未核实</span>。短租多出的 0.4 个百分点，要以法律风险和更大的空置波动为代价。AirDNA 显示普吉短租房源 29,733 套（+16.8%），入住率 56% <span class="tag u">未核实</span>，房源增速快于客流。</p></div>
-    <div class="grid2">
-      <figure id="f-wl">
-        <h3>长租：月租 2 万泰铢，净收入约 14.4 万，净回报约 3.2%</h3>
-        <div class="chart" id="c-wl"></div>
-        <figcaption>单位：泰铢/年 <span class="tag c">推算</span>。参数：一居室月租参考 <a href="https://baanlyy.com/thailand/phuket/rental-market">Baanlyy</a>，物业费参考 <a href="https://www.siamexpatproperty.com/condo-fees-phuket-hidden-cam-secrets/">Siam Expat</a>。</figcaption>
-      </figure>
-      <figure id="f-ws">
-        <h3>短租：毛回报按 8% 计，净收入约 16.2 万，净回报约 3.6%</h3>
-        <div class="chart" id="c-ws"></div>
-        <figcaption>单位：泰铢/年 <span class="tag c">推算</span>。前提是项目有合法的日租资格；普通公寓按日出租违反《旅馆法》。</figcaption>
-      </figure>
-    </div>
-    <p class="callout">短租合法性：30 天以内的日租仍然违法。2026 年 9 月 29 日，内阁原则通过了《住宿业法》草案，但官方明确表示它“不会自动使公寓日租合法化”（<a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a>）。7 月普吉的违规酒店专项行动，查的是住宅和公寓楼改建的无证酒店（<a href="https://www.bangkokpost.com/thailand/general/3291335/phuket-illegal-hotel-blitz-ramps-up">Bangkok Post</a>）。想做短租，只买已取得酒店牌照或设有合法租赁池的项目；否则一律按长租计算回报。“包租回报”往往已经计入售价。</p>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">宣传中的毛回报为 8–10%，合法长租的净回报约 3%</span><span class="en" lang="en">Advertised gross yields are 8–10%; a legal long-term let nets about 3%</span></h2>
+<div class="intro">
+<p class="zh">媒体和开发商常说 8–10%；Knight Frank 2024 年报给出公寓 5–8%，未说明口径；第三方估计 4.86% <span class="tag u">未核实 unverified</span>。我们按一套 35㎡、总价 450 万泰铢的公寓测算，各项参数来自市场报价 <span class="tag u">未核实 unverified</span>。短租多出的 0.4 个百分点，要以法律风险和更大的空置波动为代价。AirDNA 显示普吉短租房源 29,733 套（+16.8%），入住率 56% <span class="tag u">未核实 unverified</span>，房源增速快于客流。</p>
+<p class="en" lang="en">Media and developers often quote 8–10%; Knight Frank's 2024 report gives 5–8% for condos without saying whether gross or net; one third-party estimate is 4.86% . We modelled a 35 sqm condo bought for THB 4.5m, using market quotes for each cost . The extra 0.4 points from short lets come with legal risk and more volatile vacancy. AirDNA counts 29,733 short-let listings in Phuket (+16.8%) at 56% occupancy : listings are growing faster than visitors.</p>
 
-<section id="tourism" class="alt">
-  <div class="wrap">
-    <h2>客流卡在每年约 1,400 万人次，单跑道机场是硬上限</h2>
-    <div class="intro"><p>2026 年 1–9 月普吉游客 1,025 万人次（−1.6%），其中外国人 760 万（−2.4%）；收入 3,999.6 亿泰铢。1–10 月接近 1,200 万人次，收入超过 4,000 亿泰铢，仅次于曼谷。俄罗斯仍是第一大客源，中国 1–9 月增长 10.75%。俄罗斯游客在减少（1–9 月 −6.14% <span class="tag u">未核实</span>），俄罗斯买家却在增加：购房需求正在与旅游需求脱钩。酒店平均住宿时长从 11 晚降到 8–9 晚。</p></div>
-    <div class="grid2">
-      <figure id="f-hotel">
-        <h3>2026 年各月酒店表现：入住率持平，房价多数月份下跌</h3>
-        <div class="lg"><span><i class="sea"></i>入住率（百分点）</span><span><i class="cor"></i>平均房价 ADR（%）</span></div>
-        <div class="chart" id="c-hotel"></div>
-        <figcaption>同比变化。来源：<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a>。在建酒店 30 家、5,517 间客房，2027 年开业 2,192 间。</figcaption>
-      </figure>
-      <div style="display:grid;gap:36px">
-        <figure id="f-air">
-          <h3>机场旅客已超出现有设计容量</h3>
-          <div class="chart" id="c-air"></div>
-          <figcaption>单位：万人次。来源：<a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post</a>（机场总监，2025 年为 2019 年的 96.44%）；<a href="https://www.nationthailand.com/news/tourism/40066296">The Nation</a>（二期约 100 亿泰铢，2027 年报批）。跑道每小时最多起降 25 架次。</figcaption>
-        </figure>
-        <figure id="f-src">
-          <h3>2025 年 1–10 月直飞入境前三：俄罗斯、印度、中国</h3>
-          <div class="chart" id="c-src"></div>
-          <figcaption>单位：人次。来源：<a href="https://www.bangkokpost.com/business/general/3135556/phuket-arrivals-prove-to-be-resilient">Bangkok Post 引泰国酒店协会</a>。</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
+<div class="grid2">
+<figure id="f-wl">
+<h3><span class="zh">长租：月租 2 万泰铢，净收入约 14.4 万，净回报约 3.2%</span><span class="en" lang="en">Long-term let: THB 20,000 a month, about THB 144,000 net, a net yield of about 3.2%</span></h3>
+<div class="chart" id="c-wl"></div>
+<figcaption><span class="zh">单位：泰铢/年 <span class="tag c">推算 est.</span>。参数：<a href="https://baanlyy.com/thailand/phuket/rental-market">Baanlyy</a>（租金）、<a href="https://www.siamexpatproperty.com/condo-fees-phuket-hidden-cam-secrets/">Siam Expat</a>（物业费）。</span><span class="en" lang="en">Unit: THB per year . Inputs: <a href="https://baanlyy.com/thailand/phuket/rental-market">Baanlyy</a> (rents), <a href="https://www.siamexpatproperty.com/condo-fees-phuket-hidden-cam-secrets/">Siam Expat</a> (common fees).</span></figcaption>
+</figure>
+<figure id="f-ws">
+<h3><span class="zh">短租：毛回报按 8% 计，净收入约 16.2 万，净回报约 3.6%</span><span class="en" lang="en">Short-term let: at an 8% gross yield, about THB 162,000 net, a net yield of about 3.6%</span></h3>
+<div class="chart" id="c-ws"></div>
+<figcaption><span class="zh">单位：泰铢/年 <span class="tag c">推算 est.</span>。前提是项目有合法的日租资格；普通公寓按日出租违反《旅馆法》。</span><span class="en" lang="en">Unit: THB per year . Assumes the building may legally offer daily rentals; letting an ordinary condo by the day breaches the Hotel Act.</span></figcaption>
+</figure>
+</div>
+<div class="callout">
+<p class="zh">短租合法性：30 天以内的日租仍然违法。2026 年 9 月 29 日，内阁原则通过了《住宿业法》草案，但官方明确表示它“不会自动使公寓日租合法化”（<a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a>）。7 月普吉的违规酒店专项行动，查的是住宅和公寓楼改建的无证酒店（<a href="https://www.bangkokpost.com/thailand/general/3291335/phuket-illegal-hotel-blitz-ramps-up">Bangkok Post</a>）。想做短租，只买已取得酒店牌照或设有合法租赁池的项目；否则一律按长租计算回报。“包租回报”往往已经计入售价。</p>
+<p class="en" lang="en">Short-let legality: renting for under 30 days is still illegal. On 29 September 2026 the Cabinet approved in principle a draft Accommodation Act, but officials said it "will not automatically legalise daily condo rentals" (<a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a>). July's crackdown in Phuket targeted residential and condo buildings run as unlicensed hotels (<a href="https://www.bangkokpost.com/thailand/general/3291335/phuket-illegal-hotel-blitz-ramps-up">Bangkok Post</a>). To let short-term, buy only in projects with a hotel licence or a legal rental pool; otherwise judge returns as a long-term let. "Guaranteed returns" are usually already priced into the purchase.</p>
 
+</div>
+</div>
+</section>
+<section class="alt" id="tourism">
+<div class="wrap">
+<h2><span class="zh">客流卡在每年约 1,400 万人次，单跑道机场是硬上限</span><span class="en" lang="en">Visitors are stuck at about 14 million a year, and the single-runway airport is a hard ceiling</span></h2>
+<div class="intro">
+<p class="zh">2026 年 1–9 月普吉游客 1,025 万人次（−1.6%），其中外国人 760 万（−2.4%）；收入 3,999.6 亿泰铢。1–10 月接近 1,200 万人次，收入超过 4,000 亿泰铢，仅次于曼谷。俄罗斯仍是第一大客源，中国 1–9 月增长 10.75%。俄罗斯游客在减少（1–9 月 −6.14% <span class="tag u">未核实 unverified</span>），俄罗斯买家却在增加：购房需求正在与旅游需求脱钩。酒店平均住宿时长从 11 晚降到 8–9 晚。</p>
+<p class="en" lang="en">Phuket had 10.25 million visitors in January–September 2026 (−1.6%), 7.6 million of them foreign (−2.4%), and THB 399.96bn in revenue. By October it was nearly 12 million and over THB 400bn, second only to Bangkok. Russia is still the top market, and China grew 10.75% in January–September. Russian visitors are falling (−6.14% in January–September ) while Russian buyers are rising: property demand is decoupling from tourism. Average hotel stays shortened from 11 nights to 8–9.</p>
+
+</div>
+<div class="grid2">
+<figure id="f-hotel">
+<h3><span class="zh">2026 年各月酒店表现：入住率持平，房价多数月份下跌</span><span class="en" lang="en">Hotels by month in 2026: occupancy flat, room rates down in most months</span></h3>
+<div class="lg"><span><i class="sea"></i><span class="zh">入住率（百分点）</span><span class="ei" lang="en">Occupancy (pt)</span></span><span><i class="cor"></i><span class="zh">平均房价 ADR（%）</span><span class="ei" lang="en">Average daily rate (%)</span></span></div>
+<div class="chart" id="c-hotel"></div>
+<figcaption><span class="zh">同比变化。来源：<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a>。在建酒店 30 家、5,517 间客房，2027 年开业 2,192 间。</span><span class="en" lang="en">Year-on-year change. Source: <a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a>. Pipeline: 30 hotels, 5,517 rooms; 2,192 rooms open in 2027.</span></figcaption>
+</figure>
+<div style="display:grid;gap:36px">
+<figure id="f-air">
+<h3><span class="zh">机场旅客已超出现有设计容量</span><span class="en" lang="en">Airport passengers already exceed the terminal's design capacity</span></h3>
+<div class="chart" id="c-air"></div>
+<figcaption><span class="zh">单位：万人次。来源：<a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post</a>（机场总监，2025 年为 2019 年的 96.44%）；<a href="https://www.nationthailand.com/news/tourism/40066296">The Nation</a>（二期约 100 亿泰铢，2027 年报批）。跑道每小时最多起降 25 架次。</span><span class="en" lang="en">Unit: million passengers. Sources: <a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post</a> (airport director; 2025 = 96.44% of 2019); <a href="https://www.nationthailand.com/news/tourism/40066296">The Nation</a> (phase 2 ≈ THB 10bn, approval sought in 2027). The runway handles at most 25 movements an hour.</span></figcaption>
+</figure>
+<figure id="f-src">
+<h3><span class="zh">2025 年 1–10 月直飞入境前三：俄罗斯、印度、中国</span><span class="en" lang="en">Top direct-flight arrivals, Jan–Oct 2025: Russia, India, China</span></h3>
+<div class="chart" id="c-src"></div>
+<figcaption><span class="zh">单位：人次。来源：<a href="https://www.bangkokpost.com/business/general/3135556/phuket-arrivals-prove-to-be-resilient">Bangkok Post / 泰国酒店协会</a>。</span><span class="en" lang="en">Unit: arrivals. Source: <a href="https://www.bangkokpost.com/business/general/3135556/phuket-arrivals-prove-to-be-resilient">Bangkok Post / Thai Hotels Association</a>.</span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
 <section id="policy">
-  <div class="wrap">
-    <h2>政策只收不放：配额不变、降费不含外国人、免签缩到 30 天</h2>
-    <div class="intro"><p>2026 年最重要的政策变化是打击代持。外国人在 49% 配额内、用境外汇入资金直接持有的公寓不受影响；受冲击的是借公司或泰国人名义持有的别墅和土地。普吉 3 万多家企业中，600 多家存在代持风险（<a href="https://www.nationthailand.com/news/40067671">The Nation</a>）。政局方面，阿努廷任总理兼内政部长；国会 12 月 7–10 日对 18 名部长进行不信任辩论，11 日表决。</p></div>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>规则</th><th>现状（2026 年 12 月 5 日）</th><th>对外国买家的意义</th><th>来源</th></tr></thead>
-      <tbody>
-        <tr><td>外国人公寓配额</td><td>49%，现行法律</td><td>热门项目交房时配额可能已满 <span class="tag u">未核实</span></td><td><a href="https://www.nationthailand.com/business/property/40067708">Nation</a></td></tr>
-        <tr><td>配额提高到 75%</td><td>2024 年 6 月原则同意，从未立法</td><td>不要指望</td><td><a href="https://www.nationthailand.com/news/policy/40039119">Nation</a></td></tr>
-        <tr><td>99 年租约</td><td>2025 年 9 月 16 日搁置</td><td>土地仍只能签 30 年租约；“30+30+30”自动续约条款被最高法院判无效 <span class="tag u">未核实</span></td><td><a href="https://www.nationthailand.com/news/policy/40055500">Nation</a></td></tr>
-        <tr><td>过户/抵押费降至 0.01%</td><td>仅限泰国个人，价格 ≤700 万泰铢，2026-07-01 至 2027-06-30</td><td>外国人照付 2% 过户费；特定营业税 3.3%、印花税 0.5% 照常 <span class="tag u">未核实</span></td><td><a href="https://www.thansettakij.com/economy/662733">Thansettakij</a></td></tr>
-        <tr><td>100% 贷款成数（LTV）</td><td>延长至 2027 年 6 月 30 日</td><td>只惠及泰国按揭买家</td><td><a href="https://www.bot.or.th/th/news-and-media/news/news-20260514.html">泰国央行</a></td></tr>
-        <tr><td>《住宿业法》</td><td>草案，内阁 9 月 29 日原则通过</td><td>不会自动放开公寓日租</td><td><a href="https://www.nationthailand.com/business/economy/40072713">Nation</a></td></tr>
-        <tr><td>免签</td><td>9 月 15 日起 60 国免签 30 天；俄、中、哈适用双边协定</td><td>靠免签长住的空间变小</td><td><a href="https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/">TAT</a></td></tr>
-        <tr><td>购房签证</td><td>2025 年 10 月起，买 ≥300 万泰铢公寓或月租 ≥8.5 万，可获一年长居签证</td><td>居留与购房挂钩（执行细节未核实）</td><td><a href="https://www.bangkokpost.com/learning/advanced/3199809/buy-property-get-visa-plan-upsets-phuket-tourism-operators">Bangkok Post</a></td></tr>
-        <tr><td>打击代持</td><td>6 月第三阶段：76 家公司、89 块地、10.53 亿泰铢、59 张逮捕令；普吉 56 块、约 2.31 亿</td><td>别墅/土地代持风险显著上升</td><td><a href="https://www.nationthailand.com/news/40067662">Nation</a></td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">政策只收不放：配额不变、降费不含外国人、免签缩到 30 天</span><span class="en" lang="en">Policy only tightens: the quota is unchanged, the fee cut excludes foreigners, and visa-free stays are cut to 30 days</span></h2>
+<div class="intro">
+<p class="zh">2026 年最重要的政策变化是打击代持。外国人在 49% 配额内、用境外汇入资金直接持有的公寓不受影响；受冲击的是借公司或泰国人名义持有的别墅和土地。普吉 3 万多家企业中，600 多家存在代持风险（<a href="https://www.nationthailand.com/news/40067671">The Nation</a>）。政局方面，阿努廷任总理兼内政部长；国会 12 月 7–10 日对 18 名部长进行不信任辩论，11 日表决。</p>
+<p class="en" lang="en">The biggest change in 2026 is the crackdown on nominee ownership. Condos held directly by foreigners within the 49% quota and paid for with money brought in from abroad are not affected; villas and land held through companies or Thai nominees are. Of Phuket's 30,000+ companies, more than 600 are flagged as nominee risks (<a href="https://www.nationthailand.com/news/40067671">The Nation</a>). Politically, Anutin is Prime Minister and Interior Minister; Parliament debates a no-confidence motion against 18 ministers on 7–10 December, with the vote on the 11th.</p>
 
-<section id="infra" class="alt">
-  <div class="wrap">
-    <h2>改变格局的基建都在 2031 年以后，宏观支撑来自外资而非泰国信贷</h2>
-    <div class="grid2">
-      <div class="scroll"><table class="stack">
-        <thead><tr><th>项目</th><th>规模</th><th>进度</th><th>预计完成</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://www.nationthailand.com/news/policy/40071082">Kathu–Patong 隧道</a></td><td>3.98 公里，约 200 亿泰铢</td><td>拟 12 月报内阁，未获批；2027 年 10 月开工</td><td class="n">2031 年 10 月</td></tr>
-          <tr><td><a href="https://www.nationthailand.com/news/tourism/40066296">机场二期</a></td><td>约 100 亿，容量 1,250 万 → 1,800 万</td><td>设计中，2027 年报批</td><td class="n">2032 年 <span class="tag u">未核实</span></td></tr>
-          <tr><td><a href="https://www.bangkokpost.com/thailand/general/3171763/phuket-mass-transit-plan-flawed">轻轨一期</a></td><td>41–42 公里，约 350 亿</td><td>交通部长反对，无时间表</td><td class="n">未定</td></tr>
-          <tr><td><a href="https://www.nationthailand.com/news/policy/40065862">安达曼新机场</a></td><td>约 800 亿，2,250 万人次</td><td>研究阶段</td><td class="n">未定</td></tr>
-          <tr><td><a href="https://www.nationthailand.com/business/property/40071924">私人大型项目</a></td><td>合计超过 2,140 亿（医院、商场、综合体）</td><td>多数在建或规划中</td><td class="n">2027 年后</td></tr>
-        </tbody>
-      </table></div>
-      <div class="intro" style="margin:0">
-        <p>Patong 隧道带动 Kathu 片区重估、轻轨沿线溢价，都要五年以后才可能兑现，今天为“基建故事”付溢价并不划算。</p>
-        <p>宏观：泰国央行 2 月把政策利率从 1.25% 降到 1.00%，10 月 28 日维持不变，预测 GDP 2026 年增长 2.4%、2027 年增长 2.1%（<a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">BOT</a>）。本地信贷偏紧：家庭债务占 GDP 85.2%、房贷拒批率 44.9% <span class="tag u">未核实</span>；开发商有 1,500 亿–1,800 亿泰铢债券在 2026 年到期（<a href="https://www.nationthailand.com/business/property/40063724">The Nation</a>）。REIC 预测 2027 年全国新增房贷与 2026 年持平。</p>
-        <p>结论：普吉公寓的买盘几乎完全依赖外国现金买家，这也解释了第三季度“全国下降、普吉上升”的走势。</p>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="zh">规则</span><span class="en" lang="en">Rule</span></th><th><span class="zh">现状（2026-12-05）</span><span class="en" lang="en">Status (5 Dec 2026)</span></th><th><span class="zh">对外国买家的意义</span><span class="en" lang="en">What it means for foreign buyers</span></th><th><span class="zh">来源</span><span class="en" lang="en">Source</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">外国人公寓配额</span><span class="en" lang="en">Foreign condo quota</span></td><td><span class="zh">49%，现行法律</span><span class="en" lang="en">49%, current law</span></td><td><span class="zh">热门项目交房时配额可能已满 <span class="tag u">未核实 unverified</span></span><span class="en" lang="en">Popular projects may be full at handover </span></td><td><a href="https://www.nationthailand.com/business/property/40067708">The Nation</a></td></tr>
+<tr><td><span class="zh">配额提高到 75%</span><span class="en" lang="en">Raising the quota to 75%</span></td><td><span class="zh">2024 年 6 月原则同意，从未立法</span><span class="en" lang="en">Agreed in principle June 2024, never enacted</span></td><td><span class="zh">不要指望</span><span class="en" lang="en">Don't count on it</span></td><td><a href="https://www.nationthailand.com/news/policy/40039119">The Nation</a></td></tr>
+<tr><td><span class="zh">99 年租约</span><span class="en" lang="en">99-year leases</span></td><td><span class="zh">2025 年 9 月 16 日搁置</span><span class="en" lang="en">Shelved 16 Sep 2025</span></td><td><span class="zh">土地仍只能签 30 年；“30+30+30”自动续约被最高法院判无效 <span class="tag u">未核实 unverified</span></span><span class="en" lang="en">Land leases stay at 30 years; automatic "30+30+30" renewals struck down by the Supreme Court </span></td><td><a href="https://www.nationthailand.com/news/policy/40055500">The Nation</a></td></tr>
+<tr><td><span class="zh">过户/抵押费降至 0.01%</span><span class="en" lang="en">Transfer/mortgage fee cut to 0.01%</span></td><td><span class="zh">仅限泰国个人，价格 ≤700 万泰铢，2026-07-01 至 2027-06-30</span><span class="en" lang="en">Thai individuals only, price ≤ THB 7m, 1 Jul 2026 – 30 Jun 2027</span></td><td><span class="zh">外国人照付 2% 过户费；特定营业税 3.3%、印花税 0.5% 照常 <span class="tag u">未核实 unverified</span></span><span class="en" lang="en">Foreigners still pay the 2% transfer fee; 3.3% specific business tax and 0.5% stamp duty still apply </span></td><td><a href="https://www.thansettakij.com/economy/662733">Thansettakij</a></td></tr>
+<tr><td><span class="zh">100% 贷款成数（LTV）</span><span class="en" lang="en">100% loan-to-value</span></td><td><span class="zh">延长至 2027-06-30</span><span class="en" lang="en">Extended to 30 Jun 2027</span></td><td><span class="zh">只惠及泰国按揭买家</span><span class="en" lang="en">Helps Thai mortgage buyers only</span></td><td><a href="https://www.bot.or.th/th/news-and-media/news/news-20260514.html">BOT</a></td></tr>
+<tr><td><span class="zh">《住宿业法》</span><span class="en" lang="en">Accommodation Act</span></td><td><span class="zh">草案，内阁 9 月 29 日原则通过</span><span class="en" lang="en">Draft; Cabinet approval in principle 29 Sep</span></td><td><span class="zh">不会自动放开公寓日租</span><span class="en" lang="en">Does not automatically legalise daily condo rentals</span></td><td><a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a></td></tr>
+<tr><td><span class="zh">免签</span><span class="en" lang="en">Visa exemption</span></td><td><span class="zh">9 月 15 日起 60 国免签 30 天；俄、中、哈适用双边协定</span><span class="en" lang="en">30 days for 60 countries from 15 Sep; Russia, China and Kazakhstan under bilateral deals</span></td><td><span class="zh">靠免签长住的空间变小</span><span class="en" lang="en">Less room to live there on visa exemptions</span></td><td><a href="https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/">TAT</a></td></tr>
+<tr><td><span class="zh">购房签证</span><span class="en" lang="en">Property-linked visa</span></td><td><span class="zh">2025 年 10 月起，买 ≥300 万泰铢公寓或月租 ≥8.5 万，可获一年长居签证</span><span class="en" lang="en">Since Oct 2025: a one-year long-stay visa for buying a condo ≥ THB 3m or renting at ≥ THB 85,000 a month</span></td><td><span class="zh">居留与购房挂钩（执行细节未核实）</span><span class="en" lang="en">Residence tied to purchase (implementation unverified)</span></td><td><a href="https://www.bangkokpost.com/learning/advanced/3199809/buy-property-get-visa-plan-upsets-phuket-tourism-operators">Bangkok Post</a></td></tr>
+<tr><td><span class="zh">打击代持</span><span class="en" lang="en">Nominee crackdown</span></td><td><span class="zh">6 月第三阶段：76 家公司、89 块地、10.53 亿泰铢、59 张逮捕令；普吉 56 块、约 2.31 亿</span><span class="en" lang="en">June phase 3: 76 companies, 89 plots, THB 1.053bn, 59 arrest warrants; Phuket 56 plots, ≈ THB 231m</span></td><td><span class="zh">别墅/土地代持风险显著上升</span><span class="en" lang="en">Much higher risk for nominee-held villas and land</span></td><td><a href="https://www.nationthailand.com/news/40067662">The Nation</a></td></tr>
+</tbody>
+</table></div>
+</div>
 </section>
+<section class="alt" id="infra">
+<div class="wrap">
+<h2><span class="zh">改变格局的基建都在 2031 年以后，宏观支撑来自外资而非泰国信贷</span><span class="en" lang="en">Game-changing infrastructure arrives after 2031; demand rests on foreign cash, not Thai credit</span></h2>
+<div class="grid2">
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="zh">项目</span><span class="en" lang="en">Project</span></th><th><span class="zh">规模</span><span class="en" lang="en">Scale</span></th><th><span class="zh">进度</span><span class="en" lang="en">Status</span></th><th><span class="zh">预计完成</span><span class="en" lang="en">Due</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh"><a href="https://www.nationthailand.com/news/policy/40071082">Kathu–Patong 隧道</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/news/policy/40071082">Kathu–Patong tunnel</a></span></td><td><span class="zh">3.98 公里，约 200 亿泰铢</span><span class="en" lang="en">3.98 km, ≈ THB 20bn</span></td><td><span class="zh">拟 12 月报内阁，未获批；2027 年 10 月开工</span><span class="en" lang="en">Due at Cabinet in December, not yet approved; works from October 2027</span></td><td class="n">2031-10</td></tr>
+<tr><td><span class="zh"><a href="https://www.nationthailand.com/news/tourism/40066296">机场二期</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/news/tourism/40066296">Airport phase 2</a></span></td><td><span class="zh">约 100 亿，容量 1,250 万 → 1,800 万</span><span class="en" lang="en">≈ THB 10bn, 12.5m → 18m passengers</span></td><td><span class="zh">设计中，2027 年报批</span><span class="en" lang="en">In design; approval sought 2027</span></td><td class="n">2032 <span class="tag u">未核实 unverified</span></td></tr>
+<tr><td><span class="zh"><a href="https://www.bangkokpost.com/thailand/general/3171763/phuket-mass-transit-plan-flawed">轻轨一期</a></span><span class="en" lang="en"><a href="https://www.bangkokpost.com/thailand/general/3171763/phuket-mass-transit-plan-flawed">Light rail phase 1</a></span></td><td><span class="zh">41–42 公里，约 350 亿</span><span class="en" lang="en">41–42 km, ≈ THB 35bn</span></td><td><span class="zh">交通部长反对，无时间表</span><span class="en" lang="en">Opposed by the Transport Minister; no timetable</span></td><td class="n"><span class="zh">未定</span></td></tr>
+<tr><td><span class="zh"><a href="https://www.nationthailand.com/news/policy/40065862">安达曼新机场</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/news/policy/40065862">New Andaman airport</a></span></td><td><span class="zh">约 800 亿，2,250 万人次</span><span class="en" lang="en">≈ THB 80bn, 22.5m passengers</span></td><td><span class="zh">研究阶段</span><span class="en" lang="en">Study stage</span></td><td class="n"><span class="zh">未定</span></td></tr>
+<tr><td><span class="zh"><a href="https://www.nationthailand.com/business/property/40071924">私人大型项目</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/business/property/40071924">Large private projects</a></span></td><td><span class="zh">合计超过 2,140 亿（医院、商场、综合体）</span><span class="en" lang="en">Over THB 214bn in total (hospitals, malls, mixed-use)</span></td><td><span class="zh">多数在建或规划中</span><span class="en" lang="en">Mostly under construction or planned</span></td><td class="n">2027+</td></tr>
+</tbody>
+</table></div>
+<div class="intro" style="margin:0">
+<p class="zh">Patong 隧道带动 Kathu 片区重估、轻轨沿线溢价，都要五年以后才可能兑现，今天为“基建故事”付溢价并不划算。</p>
+<p class="en" lang="en">A re-rating of Kathu from the Patong tunnel, or premiums along a light-rail line, are at least five years away. Paying extra today for an "infrastructure story" is poor value.</p>
 
+<p class="zh">宏观：泰国央行 2 月把政策利率从 1.25% 降到 1.00%，10 月 28 日维持不变，预测 GDP 2026 年增长 2.4%、2027 年增长 2.1%（<a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">BOT</a>）。本地信贷偏紧：家庭债务占 GDP 85.2%、房贷拒批率 44.9% <span class="tag u">未核实 unverified</span>；开发商有 1,500 亿–1,800 亿泰铢债券在 2026 年到期（<a href="https://www.nationthailand.com/business/property/40063724">The Nation</a>）。</p>
+<p class="en" lang="en">Macro: the Bank of Thailand cut its policy rate from 1.25% to 1.00% in February and held it on 28 October, forecasting GDP growth of 2.4% in 2026 and 2.1% in 2027 (<a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">BOT</a>). Local credit is tight: household debt is 85.2% of GDP and the mortgage rejection rate 44.9% ; developers have THB 150–180bn of bonds maturing in 2026 (<a href="https://www.nationthailand.com/business/property/40063724">The Nation</a>).</p>
+
+<p class="zh">结论：普吉公寓的买盘几乎完全依赖外国现金买家，这也解释了第三季度“全国下降、普吉上升”的走势。</p>
+<p class="en" lang="en">So Phuket condo demand rests almost entirely on foreign cash buyers, which explains why Phuket rose in Q3 while the national market fell.</p>
+
+</div>
+</div>
+</div>
+</section>
 <section id="risks">
-  <div class="wrap">
-    <h2>最大的风险是集中：一个国籍、一个片区、一个交房年份</h2>
-    <div class="intro">
-      <p><b>国籍集中</b>：俄罗斯买家约占普吉外国成交额的 45%，受制于制裁、支付渠道和俄罗斯央行规则；停火或资本管制变化时，买盘可能骤降，也可能骤增。<b>片区与年份集中</b>：Bang Tao/Cherngtalay 占在售量的 39%，2027 年交房高峰可能拉大二手与新盘的价差。<b>开发商与交付</b>：泰国没有强制购房款监管账户 <span class="tag u">未核实</span>，期房买家保护薄弱。<b>灾害与安全</b>：10 月 26–29 日洪水和山体滑坡致 Patong 100 多户受灾、损失约 1 亿泰铢（<a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS</a>）；11 月 16 日 Patong 火灾 11 人死亡（<a href="https://www.thaipbsworld.com/around-thailand/572806">Thai PBS</a>）；Freedom Beach 违建 11 月 8 日起拆除。山坡和海滩项目要重点核查产权与环评。</p>
-    </div>
-    <h3>同一批买家还在看哪里 <span class="tag u">各项指标均未核实</span></h3>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>目的地</th><th>最新指标</th><th>外国人持有</th><th>与普吉相比</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://thepattayanews.com/2026/11/28/november-2026overview-of-the-pattaya-condominium-market-by-ams/">芭提雅</a></td><td>未售约 19,900 套，约需 31 个月</td><td>同为 49% 配额</td><td>更便宜但同样过剩；俄罗斯已是春武里外国买家第一</td></tr>
-        <tr><td><a href="https://www.thenationalnews.com/business/property/2026/10/07/dubai-home-sale-transactions-fall-in-third-quarter-due-to-regional-uncertainty/">迪拜</a></td><td>三季度成交约 3.4 万笔（−38%），约 5,230 美元/㎡</td><td>永久产权，可获居留</td><td>流动性好、价格高，供应压力相当</td></tr>
-        <tr><td><a href="https://magnumestate.com/blog/bali-property-market-report-2026">巴厘岛</a></td><td>别墅中位价约 25.7 万美元</td><td>只能租赁或公司持有</td><td>规则更不确定</td></tr>
-        <tr><td><a href="https://restproperty.com/article-en/statioturcii/turkey-real-estate-prices-2026-buy-or-wait/">土耳其</a></td><td>俄罗斯人购房从 16,312 套降至 3,649 套</td><td>永久产权</td><td>俄罗斯资金正在流出</td></tr>
-        <tr><td><a href="https://iconic.market/batumi/market/">巴统</a></td><td>1,334–1,455 美元/㎡，回报 7.1%</td><td>永久产权</td><td>更便宜、更小众</td></tr>
-        <tr><td><a href="https://www.realtique.net/en/news/market-update/43990/nha-trang-rental-market-2026-arrivals-yields-foreign-ownership/">越南芽庄</a></td><td>入境 460 万人次</td><td>50 年租期，单个项目外国人上限 30%</td><td>新兴市场，规则更严</td></tr>
-      </tbody>
-    </table></div>
-    <p class="callout">普吉对俄罗斯资金的吸引力，部分来自“别处更难”：土耳其买盘萎缩，迪拜降温，巴厘岛收紧。这种相对优势在停火或制裁变化时可能迅速逆转。</p>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">最大的风险是集中：一个国籍、一个片区、一个交房年份</span><span class="en" lang="en">The biggest risk is concentration: one nationality, one area, one handover year</span></h2>
+<div class="intro">
+<p class="zh"><b>国籍集中</b>：俄罗斯买家约占普吉外国成交额的 45%，受制于制裁、支付渠道和俄罗斯央行规则；停火或资本管制变化时，买盘可能骤降，也可能骤增。<b>片区与年份集中</b>：Bang Tao/Cherngtalay 占在售量的 39%，2027 年交房高峰可能拉大二手与新盘的价差。<b>开发商与交付</b>：泰国没有强制购房款监管账户 <span class="tag u">未核实 unverified</span>，期房买家保护薄弱。<b>灾害与安全</b>：10 月 26–29 日洪水和山体滑坡致 Patong 100 多户受灾、损失约 1 亿泰铢（<a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS</a>）；11 月 16 日 Patong 火灾 11 人死亡（<a href="https://www.thaipbsworld.com/around-thailand/572806">Thai PBS</a>）；Freedom Beach 违建 11 月 8 日起拆除。山坡和海滩项目要重点核查产权与环评。</p>
+<p class="en" lang="en"><b>Nationality:</b> Russians are about 45% of Phuket's foreign transfer value and depend on sanctions, payment channels and Russian central-bank rules; a ceasefire or new capital controls could make buying collapse or surge. <b>Area and year:</b> Bang Tao/Cherngtalay hold 39% of units on the market, and the 2027 handover peak may widen the resale discount. <b>Developers and delivery:</b> Thailand has no mandatory escrow for buyers' deposits , so off-plan buyers are thinly protected. <b>Hazards:</b> floods and landslides on 26–29 October hit 100+ households in Patong with about THB 100m in damage (<a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS</a>); a fire in Patong on 16 November killed 11 (<a href="https://www.thaipbsworld.com/around-thailand/572806">Thai PBS</a>); illegal structures at Freedom Beach have been demolished since 8 November. Check title and environmental approvals carefully for hillside and beachfront projects.</p>
 
-<section id="watch" class="alt">
-  <div class="wrap">
-    <h2>2027 年盯住这些数字：交房量、俄罗斯以外的买家和酒店房价</h2>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>指标</th><th>最新值</th><th>利好信号</th><th>利空信号</th><th>发布</th></tr></thead>
-      <tbody>
-        <tr><td>REIC 普吉外国人过户额与俄罗斯占比</td><td>2026 年三季度 24.36 亿（+60.4%），俄罗斯约 45%</td><td>非俄罗斯买家继续增长</td><td>俄罗斯买家金额同比转负</td><td>每季度，全年数据约 2027 年 3–4 月</td></tr>
-        <tr><td>未售库存与月去化率</td><td>2026 年上半年 13,369 套、2.2%/月 <span class="tag u">未核实</span></td><td>月去化回到 4% 以上</td><td>库存超过 1.5 万套</td><td>REIC/AREA，每半年</td></tr>
-        <tr><td>竣工交房量</td><td>2026 年上半年 1,196 套</td><td>交房分散、延期</td><td>2027 年单年交房超过 1 万套</td><td>CBRE，每半年</td></tr>
-        <tr><td>新盘与二手价差</td><td>13.9 万 vs 10.0 万泰铢/㎡</td><td>价差收窄到 20% 以内</td><td>价差超过 35%</td><td>C9</td></tr>
-        <tr><td>酒店 ADR 与入住率</td><td>ADR −4.1%，入住率 −0.6 个百分点</td><td>ADR 同比转正</td><td>ADR 连续下降超过 5%</td><td>C9，每月</td></tr>
-        <tr><td>普吉全年游客</td><td>1–10 月接近 1,200 万人次</td><td>全年超过 1,400 万</td><td>全年低于 1,300 万</td><td>TAT/普吉府</td></tr>
-        <tr><td>美元兑泰铢</td><td>约 34.0</td><td>泰铢走弱</td><td>泰铢升值到 31 以下</td><td>每日</td></tr>
-        <tr><td>政策：配额、《住宿业法》、代持清查</td><td>49%；草案；12 月出结论</td><td>明确公寓的合法出租路径</td><td>清查扩大到公寓</td><td>内阁/国会</td></tr>
-        <tr><td>泰国人过户费减免</td><td>2027 年 6 月 30 日到期</td><td>延期</td><td>到期后本地买盘下滑</td><td>财政部</td></tr>
-        <tr><td>俄乌停火与制裁</td><td>截至 12 月 2 日无停火 <span class="tag u">未核实</span></td><td>难以判断方向</td><td>避险资金回流，或支付渠道被切断</td><td>随时</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
+</div>
+<h3><span class="zh">同一批买家还在看哪里 <span class="tag u">各项指标均未核实<span class="ei" lang="en">all unverified</span></span></span><span class="en" lang="en">Where the same buyers are also looking</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="zh">目的地</span><span class="en" lang="en">Destination</span></th><th><span class="zh">最新指标</span><span class="en" lang="en">Latest indicator</span></th><th><span class="zh">外国人持有</span><span class="en" lang="en">Foreign ownership</span></th><th><span class="zh">与普吉相比</span><span class="en" lang="en">Versus Phuket</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh"><a href="https://thepattayanews.com/2026/11/28/november-2026overview-of-the-pattaya-condominium-market-by-ams/">芭提雅</a></span><span class="en" lang="en"><a href="https://thepattayanews.com/2026/11/28/november-2026overview-of-the-pattaya-condominium-market-by-ams/">Pattaya</a></span></td><td><span class="zh">未售约 19,900 套，约需 31 个月</span><span class="en" lang="en">≈ 19,900 unsold, ≈ 31 months to clear</span></td><td><span class="zh">同为 49% 配额</span><span class="en" lang="en">Same 49% quota</span></td><td><span class="zh">更便宜但同样过剩；俄罗斯已是春武里外国买家第一</span><span class="en" lang="en">Cheaper but equally oversupplied; Russians are now the top foreign buyers in Chon Buri</span></td></tr>
+<tr><td><span class="zh"><a href="https://www.thenationalnews.com/business/property/2026/10/07/dubai-home-sale-transactions-fall-in-third-quarter-due-to-regional-uncertainty/">迪拜</a></span><span class="en" lang="en"><a href="https://www.thenationalnews.com/business/property/2026/10/07/dubai-home-sale-transactions-fall-in-third-quarter-due-to-regional-uncertainty/">Dubai</a></span></td><td><span class="zh">三季度成交约 3.4 万笔（−38%），约 5,230 美元/㎡</span><span class="en" lang="en">≈ 34,000 Q3 sales (−38%), ≈ USD 5,230/sqm</span></td><td><span class="zh">永久产权，可获居留</span><span class="en" lang="en">Freehold with residency</span></td><td><span class="zh">流动性好、价格高，供应压力相当</span><span class="en" lang="en">More liquid and pricier, with similar supply pressure</span></td></tr>
+<tr><td><span class="zh"><a href="https://magnumestate.com/blog/bali-property-market-report-2026">巴厘岛</a></span><span class="en" lang="en"><a href="https://magnumestate.com/blog/bali-property-market-report-2026">Bali</a></span></td><td><span class="zh">别墅中位价约 25.7 万美元</span><span class="en" lang="en">Villa median ≈ USD 257,000</span></td><td><span class="zh">只能租赁或公司持有</span><span class="en" lang="en">Leasehold or via a company only</span></td><td><span class="zh">规则更不确定</span><span class="en" lang="en">Rules less certain</span></td></tr>
+<tr><td><span class="zh"><a href="https://restproperty.com/article-en/statioturcii/turkey-real-estate-prices-2026-buy-or-wait/">土耳其</a></span><span class="en" lang="en"><a href="https://restproperty.com/article-en/statioturcii/turkey-real-estate-prices-2026-buy-or-wait/">Turkey</a></span></td><td><span class="zh">俄罗斯人购房从 16,312 套降至 3,649 套</span><span class="en" lang="en">Russian purchases down from 16,312 to 3,649</span></td><td><span class="zh">永久产权</span><span class="en" lang="en">Freehold</span></td><td><span class="zh">俄罗斯资金正在流出</span><span class="en" lang="en">Russian money is leaving</span></td></tr>
+<tr><td><span class="zh"><a href="https://iconic.market/batumi/market/">巴统</a></span><span class="en" lang="en"><a href="https://iconic.market/batumi/market/">Batumi</a></span></td><td><span class="zh">1,334–1,455 美元/㎡，回报 7.1%</span><span class="en" lang="en">USD 1,334–1,455/sqm, 7.1% yield</span></td><td><span class="zh">永久产权</span><span class="en" lang="en">Freehold</span></td><td><span class="zh">更便宜、更小众</span><span class="en" lang="en">Cheaper, more niche</span></td></tr>
+<tr><td><span class="zh"><a href="https://www.realtique.net/en/news/market-update/43990/nha-trang-rental-market-2026-arrivals-yields-foreign-ownership/">越南芽庄</a></span><span class="en" lang="en"><a href="https://www.realtique.net/en/news/market-update/43990/nha-trang-rental-market-2026-arrivals-yields-foreign-ownership/">Nha Trang, Vietnam</a></span></td><td><span class="zh">入境 460 万人次</span><span class="en" lang="en">4.6 million arrivals</span></td><td><span class="zh">50 年租期，单个项目外国人上限 30%</span><span class="en" lang="en">50-year tenure, 30% foreign cap per project</span></td><td><span class="zh">新兴市场，规则更严</span><span class="en" lang="en">Emerging, with stricter rules</span></td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+<p class="zh">普吉对俄罗斯资金的吸引力，部分来自“别处更难”：土耳其买盘萎缩，迪拜降温，巴厘岛收紧。这种相对优势在停火或制裁变化时可能迅速逆转。</p>
+<p class="en" lang="en">Part of Phuket's pull on Russian money is that elsewhere has become harder: Turkey's Russian demand has shrunk, Dubai is cooling and Bali is tightening. That relative advantage could reverse quickly with a ceasefire or new sanctions.</p>
 
+</div>
+</div>
+</section>
+<section class="alt" id="watch">
+<div class="wrap">
+<h2><span class="zh">2027 年盯住这些数字：交房量、俄罗斯以外的买家和酒店房价</span><span class="en" lang="en">What to watch in 2027: handovers, non-Russian buyers and hotel room rates</span></h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="zh">指标</span><span class="en" lang="en">Indicator</span></th><th><span class="zh">最新值</span><span class="en" lang="en">Latest</span></th><th><span class="zh">利好信号</span><span class="en" lang="en">Good sign</span></th><th><span class="zh">利空信号</span><span class="en" lang="en">Bad sign</span></th><th><span class="zh">发布</span><span class="en" lang="en">Released</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">REIC 普吉外国人过户额与俄罗斯占比</span><span class="en" lang="en">REIC: Phuket foreign transfers and Russian share</span></td><td><span class="zh">2026 Q3 24.36 亿（+60.4%），俄罗斯约 45%</span><span class="en" lang="en">Q3 2026: THB 2.436bn (+60.4%), Russia ≈ 45%</span></td><td><span class="zh">非俄罗斯买家继续增长</span><span class="en" lang="en">Non-Russian buyers keep growing</span></td><td><span class="zh">俄罗斯买家金额同比转负</span><span class="en" lang="en">Russian value turns negative year on year</span></td><td><span class="zh">每季度；全年数据约 2027 年 3–4 月</span><span class="en" lang="en">Quarterly; full year ≈ Mar–Apr 2027</span></td></tr>
+<tr><td><span class="zh">未售库存与月去化率</span><span class="en" lang="en">Unsold stock and monthly absorption</span></td><td><span class="zh">2026 H1 13,369 套、2.2%/月 <span class="tag u">未核实 unverified</span></span><span class="en" lang="en">H1 2026: 13,369 units, 2.2% a month </span></td><td><span class="zh">月去化回到 4% 以上</span><span class="en" lang="en">Absorption back above 4%</span></td><td><span class="zh">库存超过 1.5 万套</span><span class="en" lang="en">Stock above 15,000 units</span></td><td><span class="zh">REIC/AREA，每半年</span><span class="en" lang="en">REIC/AREA, half-yearly</span></td></tr>
+<tr><td><span class="zh">竣工交房量</span><span class="en" lang="en">Completions and handovers</span></td><td><span class="zh">2026 H1 1,196 套</span><span class="en" lang="en">H1 2026: 1,196 units</span></td><td><span class="zh">交房分散、延期</span><span class="en" lang="en">Handovers spread out or delayed</span></td><td><span class="zh">2027 年单年交房超过 1 万套</span><span class="en" lang="en">Over 10,000 units handed over in 2027</span></td><td><span class="zh">CBRE，每半年</span><span class="en" lang="en">CBRE, half-yearly</span></td></tr>
+<tr><td><span class="zh">新盘与二手价差</span><span class="en" lang="en">New vs resale price gap</span></td><td><span class="zh">13.9 万 vs 10.0 万泰铢/㎡</span><span class="en" lang="en">THB 139,000 vs 100,000 per sqm</span></td><td><span class="zh">价差收窄到 20% 以内</span><span class="en" lang="en">Gap narrows below 20%</span></td><td><span class="zh">价差超过 35%</span><span class="en" lang="en">Gap above 35%</span></td><td>C9</td></tr>
+<tr><td><span class="zh">酒店 ADR 与入住率</span><span class="en" lang="en">Hotel ADR and occupancy</span></td><td><span class="zh">ADR −4.1%，入住率 −0.6 个百分点</span><span class="en" lang="en">ADR −4.1%, occupancy −0.6 pt</span></td><td><span class="zh">ADR 同比转正</span><span class="en" lang="en">ADR turns positive year on year</span></td><td><span class="zh">ADR 连续下降超过 5%</span><span class="en" lang="en">ADR keeps falling by more than 5%</span></td><td><span class="zh">C9，每月</span><span class="en" lang="en">C9, monthly</span></td></tr>
+<tr><td><span class="zh">普吉全年游客</span><span class="en" lang="en">Phuket visitors, full year</span></td><td><span class="zh">1–10 月接近 1,200 万人次</span><span class="en" lang="en">Nearly 12 million in Jan–Oct</span></td><td><span class="zh">全年超过 1,400 万</span><span class="en" lang="en">Above 14 million</span></td><td><span class="zh">全年低于 1,300 万</span><span class="en" lang="en">Below 13 million</span></td><td><span class="zh">TAT/普吉府</span><span class="en" lang="en">TAT / Phuket province</span></td></tr>
+<tr><td><span class="zh">美元兑泰铢</span><span class="en" lang="en">USD/THB</span></td><td><span class="zh">约 34.0</span><span class="en" lang="en">≈ 34.0</span></td><td><span class="zh">泰铢走弱</span><span class="en" lang="en">Weaker baht</span></td><td><span class="zh">泰铢升值到 31 以下</span><span class="en" lang="en">Baht stronger than 31</span></td><td><span class="zh">每日</span><span class="en" lang="en">Daily</span></td></tr>
+<tr><td><span class="zh">政策：配额、《住宿业法》、代持清查</span><span class="en" lang="en">Policy: quota, Accommodation Act, nominee review</span></td><td><span class="zh">49%；草案；12 月出结论</span><span class="en" lang="en">49%; draft; conclusions due in December</span></td><td><span class="zh">明确公寓的合法出租路径</span><span class="en" lang="en">A clear legal route for condo rentals</span></td><td><span class="zh">清查扩大到公寓</span><span class="en" lang="en">Review extended to condos</span></td><td><span class="zh">内阁/国会</span><span class="en" lang="en">Cabinet / Parliament</span></td></tr>
+<tr><td><span class="zh">泰国人过户费减免</span><span class="en" lang="en">Transfer-fee cut for Thais</span></td><td><span class="zh">2027-06-30 到期</span><span class="en" lang="en">Expires 30 Jun 2027</span></td><td><span class="zh">延期</span><span class="en" lang="en">Extended</span></td><td><span class="zh">到期后本地买盘下滑</span><span class="en" lang="en">Local buying drops after expiry</span></td><td><span class="zh">财政部</span><span class="en" lang="en">Finance Ministry</span></td></tr>
+<tr><td><span class="zh">俄乌停火与制裁</span><span class="en" lang="en">Russia–Ukraine ceasefire and sanctions</span></td><td><span class="zh">截至 12 月 2 日无停火 <span class="tag u">未核实 unverified</span></span><span class="en" lang="en">No ceasefire as of 2 December </span></td><td><span class="zh">难以判断方向</span><span class="en" lang="en">Direction unclear</span></td><td><span class="zh">避险资金回流，或支付渠道被切断</span><span class="en" lang="en">Safe-haven money flows back, or payment routes are cut</span></td><td><span class="zh">随时</span><span class="en" lang="en">Any time</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
 <section id="verdict">
-  <div class="wrap">
-    <h2>按买家类型：买现房、按二手价议价、按长租算账</h2>
-    <dl class="verdicts">
-      <div><dt>自住和长住</dt><dd>这是买方市场。优先已交房的二手或现房，以每平方米约 10 万泰铢的二手中位价为锚议价；Rawai、Chalong、Kathu 生活配套成熟。签证可考虑购房挂钩的长居签证（公寓 ≥300 万泰铢）、LTR 或 Thailand Privilege。</dd></div>
-      <div><dt>收益型投资</dt><dd>以长租净回报约 3% 为基准。只有价格能让长租净回报达到 4% 以上才划算；月租 2 万泰铢的一居室，总价需在约 360 万泰铢以下 <span class="tag c">推算</span>。短租只考虑持牌项目。</dd></div>
-      <div><dt>期房投机</dt><dd>风险最大。2027 年交房高峰时，转手要同时与开发商的新盘折扣和其他业主竞争；Rawai、Cherngtalay、Surin、Karon 上市快于销售，风险最高。不建议炒期房。</dd></div>
-      <div><dt>豪宅和品牌住宅</dt><dd>28% 的品牌溢价有成交支撑，Bang Tao/Layan 买盘最深；但价格已接近曼谷核心区，回报主要来自租金而非升值。买别墅必须核查土地产权，确认不涉及代持结构。</dd></div>
-    </dl>
-    <p class="callout">2026 年的普吉，买房的人在增加（外国人过户额 +60%），来住和付租金的人却没有增加（游客 −1.6%，ADR −4.1%，短租房源 +17%）。买家多为全款外资、杠杆低，所以更可能的结局不是崩盘，而是价格长期停滞、新旧价差扩大。2027 年判断走势的首要指标不是游客人数，而是 REIC 季度数据中，俄罗斯以外国籍的买家能否接棒。</p>
-  </div>
-</section>
+<div class="wrap">
+<h2><span class="zh">按买家类型：买现房、按二手价议价、按长租算账</span><span class="en" lang="en">By buyer type: buy completed, negotiate from resale prices, judge returns as a long-term let</span></h2>
+<dl class="verdicts">
+<div><dt><span class="zh">自住和长住</span><span class="en" lang="en">Owner-occupiers and long stays</span></dt><dd>
+<p class="zh">这是买方市场。优先已交房的二手或现房，以每平方米约 10 万泰铢的二手中位价为锚议价；Rawai、Chalong、Kathu 生活配套成熟。签证可考虑购房挂钩的长居签证（公寓 ≥300 万泰铢）、LTR 或 Thailand Privilege。</p>
+<p class="en" lang="en">It's a buyer's market. Prefer completed or resale units and negotiate from the resale median of about THB 100,000 per sqm; Rawai, Chalong and Kathu have mature amenities. For visas, consider the property-linked long-stay visa (condo ≥ THB 3m), the LTR visa or Thailand Privilege.</p>
 
-<section id="sources" class="alt">
-  <div class="wrap">
-    <h2>来源与说明</h2>
-    <div class="intro"><p><span class="tag u">未核实</span> 表示数字只见于搜索摘要或二手转述，未能在原始文件中核对；<span class="tag c">推算</span> 表示本文根据已核实数字计算。金额单位：表格和图表为百万泰铢，正文为亿泰铢（1 亿 = 100 百万）。完整中文报告（附 16 张制图数据表和 23 条对早期笔记的更正）和 13 份研究笔记，保存在你的 Google Drive 文件夹 <a href="https://drive.google.com/drive/folders/19r4IP7x-WGAZNsCUe4Hj8gp5tNeXPtLR">普吉岛公寓与独栋住宅市场调研</a>。</p></div>
-    <ul class="src">
-      <li><a href="https://www.facebook.com/share/p/1Fvi69afhu/">PhuketX Facebook 帖子，2026-12-01</a></li>
-      <li><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303：2026 年前三季度全国住宅市场</a></li>
-      <li><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报 2026-11-19：REIC 外国人公寓过户分国籍</a></li>
-      <li><a href="https://www.nationthailand.com/business/property/40074116">The Nation 2026-11-30：俄罗斯买家与泰国公寓</a></li>
-      <li><a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289：2026 年上半年外国人公寓过户</a></li>
-      <li><a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274：2025 年外国人公寓过户</a></li>
-      <li><a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89：2018–2020 年分府数据</a></li>
-      <li><a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">泰国央行货币政策委员会，2026-10-28</a></li>
-      <li><a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank：普吉别墅与公寓市场 2025 年报</a></li>
-      <li><a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks：普吉物业、酒店与品牌住宅 2026</a></li>
-      <li><a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks：普吉物业市场 2025 年 5 月</a></li>
-      <li><a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE：普吉 2026 年上半年数据</a>（原文未能打开）</li>
-      <li><a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post：普吉楼市上半年降温（REIC 库存）</a></li>
-      <li><a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post：Colliers 2026 年预测</a></li>
-      <li><a href="https://www.nationthailand.com/business/property/40073080">The Nation：CBRE 2026 年上半年普吉竣工</a></li>
-      <li><a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post：普吉 1–9 月游客与收入</a></li>
-      <li><a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post：普吉机场 2025 年旅客</a></li>
-      <li><a href="https://www.nationthailand.com/business/economy/40072713">The Nation：《住宿业法》草案</a></li>
-      <li><a href="https://www.nationthailand.com/news/40067662">The Nation：6 月安达曼代持清查</a></li>
-      <li><a href="https://www.thansettakij.com/economy/662733">Thansettakij：0.01% 过户费减免</a></li>
-      <li><a href="https://www.nationthailand.com/news/policy/40071082">The Nation：Kathu–Patong 隧道</a></li>
-      <li><a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS World：Patong 10 月洪灾</a></li>
-    </ul>
-  </div>
+</dd></div>
+<div><dt><span class="zh">收益型投资</span><span class="en" lang="en">Income investors</span></dt><dd>
+<p class="zh">以长租净回报约 3% 为基准。只有价格能让长租净回报达到 4% 以上才划算；月租 2 万泰铢的一居室，总价需在约 360 万泰铢以下 <span class="tag c">推算 est.</span>。短租只考虑持牌项目。</p>
+<p class="en" lang="en">Use a net long-term yield of about 3% as the baseline. It only makes sense if the price gets the net yield above 4%: for a one-bed renting at THB 20,000 a month, that means paying under about THB 3.6m . Consider short lets only in licensed projects.</p>
+
+</dd></div>
+<div><dt><span class="zh">期房投机</span><span class="en" lang="en">Off-plan flippers</span></dt><dd>
+<p class="zh">风险最大。2027 年交房高峰时，转手要同时与开发商的新盘折扣和其他业主竞争；Rawai、Cherngtalay、Surin、Karon 上市快于销售，风险最高。不建议炒期房。</p>
+<p class="en" lang="en">Highest risk. At the 2027 handover peak you'd be competing with both developer discounts and other owners' resales; Rawai, Cherngtalay, Surin and Karon, where launches outpace sales, are riskiest. We don't recommend flipping off-plan.</p>
+
+</dd></div>
+<div><dt><span class="zh">豪宅和品牌住宅</span><span class="en" lang="en">Luxury and branded residences</span></dt><dd>
+<p class="zh">28% 的品牌溢价有成交支撑，Bang Tao/Layan 买盘最深；但价格已接近曼谷核心区，回报主要来自租金而非升值。买别墅必须核查土地产权，确认不涉及代持结构。</p>
+<p class="en" lang="en">The 28% branded premium is backed by sales, and Bang Tao/Layan have the deepest demand; but prices are near central Bangkok levels, so returns will come from rent rather than appreciation. For villas, verify land title and make sure no nominee structure is involved.</p>
+
+</dd></div>
+</dl>
+<div class="callout">
+<p class="zh">2026 年的普吉，买房的人在增加（外国人过户额 +60%），来住和付租金的人却没有增加（游客 −1.6%，ADR −4.1%，短租房源 +17%）。买家多为全款外资、杠杆低，所以更可能的结局不是崩盘，而是价格长期停滞、新旧价差扩大。2027 年判断走势的首要指标不是游客人数，而是 REIC 季度数据中，俄罗斯以外国籍的买家能否接棒。</p>
+<p class="en" lang="en">In 2026 more people bought in Phuket (foreign transfers +60%) without more people coming to stay or pay rent (visitors −1.6%, ADR −4.1%, short-let listings +17%). Buyers are mostly foreign, all-cash and lightly leveraged, so the likelier outcome is not a crash but long-term price stagnation and a widening gap between new and resale prices. The first thing to watch in 2027 is not visitor numbers but whether non-Russian buyers take over in REIC's quarterly data.</p>
+
+</div>
+</div>
+</section>
+<section class="alt" id="sources">
+<div class="wrap">
+<h2><span class="zh">来源与说明</span><span class="en" lang="en">Sources and notes</span></h2>
+<div class="intro">
+<p class="zh"><span class="tag u">未核实 unverified</span> 表示数字只见于搜索摘要或二手转述，未能在原始文件中核对；<span class="tag c">推算 est.</span> 表示本文根据已核实数字计算。金额单位：图表和表格为百万泰铢，正文为亿泰铢（1 亿 = 100 百万）。完整中文报告（附 16 张制图数据表和 23 条对早期笔记的更正）和 13 份研究笔记，保存在你的 Google Drive 文件夹<a href="https://drive.google.com/drive/folders/19r4IP7x-WGAZNsCUe4Hj8gp5tNeXPtLR">普吉岛公寓与独栋住宅市场调研</a>。</p>
+<p class="en" lang="en"><span class="tag u">未核实 unverified</span> marks figures seen only in search summaries or secondary reports and not checked against the original; <span class="tag c">推算 est.</span> marks our own calculations from verified figures. Money in charts and tables is in THB million. The full report in Chinese (with 16 chart-data tables and 23 corrections to earlier notes) and 13 research notes are in the accompanying <a href="https://drive.google.com/drive/folders/19r4IP7x-WGAZNsCUe4Hj8gp5tNeXPtLR">Google Drive folder</a>.</p>
+
+</div>
+<ul class="src">
+<li><span class="zh"><a href="https://www.facebook.com/share/p/1Fvi69afhu/">PhuketX Facebook 帖子，2026-12-01</a></span><span class="en" lang="en"><a href="https://www.facebook.com/share/p/1Fvi69afhu/">PhuketX Facebook post, 1 Dec 2026</a></span></li>
+<li><span class="zh"><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303：2026 年前三季度全国住宅市场</a></span><span class="en" lang="en"><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303: national housing market, first nine months of 2026</a></span></li>
+<li><span class="zh"><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">泰叻报 2026-11-19：外国人公寓过户分国籍</a></span><span class="en" lang="en"><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath, 19 Nov 2026: foreign condo transfers by nationality</a></span></li>
+<li><span class="zh"><a href="https://www.nationthailand.com/business/property/40074116">The Nation 2026-11-30：俄罗斯买家与泰国公寓</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/business/property/40074116">The Nation, 30 Nov 2026: Russian buyers and Thai condos</a></span></li>
+<li><span class="zh"><a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289：2026 年上半年外国人公寓过户</a></span><span class="en" lang="en"><a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289: foreign condo transfers, H1 2026</a></span></li>
+<li><span class="zh"><a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274：2025 年外国人公寓过户</a></span><span class="en" lang="en"><a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274: foreign condo transfers, 2025</a></span></li>
+<li><span class="zh"><a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89：2018–2020 年分府数据</a></span><span class="en" lang="en"><a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89: provincial data, 2018–2020</a></span></li>
+<li><span class="zh"><a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">泰国央行货币政策委员会 2026-10-28</a></span><span class="en" lang="en"><a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">Bank of Thailand Monetary Policy Committee, 28 Oct 2026</a></span></li>
+<li><span class="zh"><a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank：普吉别墅与公寓市场 2025</a></span><span class="en" lang="en"><a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank: Phuket villa and condominium market, year-end 2025</a></span></li>
+<li><span class="zh"><a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks：普吉物业、酒店与品牌住宅 2026</a></span><span class="en" lang="en"><a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks: Phuket property, hospitality and branded residences 2026</a></span></li>
+<li><span class="zh"><a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks：普吉物业市场 2025-05</a></span><span class="en" lang="en"><a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks: Phuket property market update, May 2025</a></span></li>
+<li><span class="zh"><a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE：普吉 2026 年上半年</a></span><span class="en" lang="en"><a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE: Phuket figures, H1 2026</a></span></li>
+<li><span class="zh"><a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post：普吉楼市上半年降温</a></span><span class="en" lang="en"><a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post: Phuket real estate cools in first half</a></span></li>
+<li><span class="zh"><a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post：Colliers 2026 年预测</a></span><span class="en" lang="en"><a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post: Colliers 2026 outlook</a></span></li>
+<li><span class="zh"><a href="https://www.nationthailand.com/business/property/40073080">The Nation：CBRE 上半年普吉竣工</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/business/property/40073080">The Nation: CBRE on H1 completions in Phuket</a></span></li>
+<li><span class="zh"><a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post：普吉 1–9 月游客与收入</a></span><span class="en" lang="en"><a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post: Phuket visitors and revenue, Jan–Sep</a></span></li>
+<li><span class="zh"><a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post：普吉机场 2025 年旅客</a></span><span class="en" lang="en"><a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post: Phuket airport passengers, 2025</a></span></li>
+<li><span class="zh"><a href="https://www.nationthailand.com/business/economy/40072713">The Nation：《住宿业法》草案</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/business/economy/40072713">The Nation: draft Accommodation Act</a></span></li>
+<li><span class="zh"><a href="https://www.nationthailand.com/news/40067662">The Nation：6 月代持清查</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/news/40067662">The Nation: June nominee crackdown</a></span></li>
+<li><span class="zh"><a href="https://www.thansettakij.com/economy/662733">Thansettakij：0.01% 过户费减免</a></span><span class="en" lang="en"><a href="https://www.thansettakij.com/economy/662733">Thansettakij: 0.01% transfer-fee cut</a></span></li>
+<li><span class="zh"><a href="https://www.nationthailand.com/news/policy/40071082">The Nation：Kathu–Patong 隧道</a></span><span class="en" lang="en"><a href="https://www.nationthailand.com/news/policy/40071082">The Nation: Kathu–Patong tunnel</a></span></li>
+<li><span class="zh"><a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS World：Patong 10 月洪灾</a></span><span class="en" lang="en"><a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS World: October floods in Patong</a></span></li>
+</ul>
+</div>
 </section>
 </main>
-
 <footer>
-  <div class="wrap">数据截至 2026 年 12 月 5 日。本页为市场研究整理，不构成投资建议；未核实的数字在使用前请对照原始来源。</div>
+<div class="wrap"><span class="zh">数据截至 2026 年 12 月 5 日。本页为市场研究整理，不构成投资建议；未核实的数字在使用前请对照原始来源。</span><span class="en" lang="en">Data as of 5 December 2026. Market research, not investment advice; check unverified figures against their original sources before relying on them.</span></div>
 </footer>
-
 <script>
 {
+  const LANG='zhen',ZH=LANG==='zhen',EN=LANG==='en',TH=LANG==='th';
   const nf=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-  const tag=t=>t?`<span class="tag ${t==='推算'?'c':'u'}">${t}</span>`:'';
-  const lab=r=>`<div class="bl">${r.l}${tag(r.t)}${r.s?`<small>${r.s}</small>`:''}</div>`;
+  const TAGS={zhen:{c:'推算 est.',u:'未核实 unverified'},en:{c:'est.',u:'unverified'},th:{c:'ประมาณการ',u:'ยังไม่ยืนยัน'}}[LANG];
+  const tag=t=>t?`<span class="tag ${t}">${TAGS[t]}</span>`:'';
+  const pick=(z,e,t)=>TH?(t??e??z):EN?(e??z):z;
+  const sub=s=>typeof s==='string'?s:ZH?(s[3]??(s[1]?s[0]+' · '+s[1]:s[0])):EN?(s[1]??s[0]):(s[2]??s[1]??s[0]);
+  const lab=r=>`<div class="bl">${pick(r.l,r.e,r.h)}${tag(r.t)}${ZH&&r.e?`<span class="en" lang="en">${r.e}</span>`:''}${r.s!=null?`<small>${sub(r.s)}</small>`:''}</div>`;
   const row=(r,subs)=>`<div class="br">${lab(r)}<div class="sub">${subs.map(s=>`<div class="bt${s.thin?' thin':''}${s.db?' db':''}">${s.inner}</div><div class="bv">${s.val}</div>`).join('')}</div></div>`;
   const sgn=(v,d)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+  const PT=TH?' จุด':' pt';
 
   function diverge(id,rows,o){
     const all=rows.flatMap(r=>r.vals.map(x=>x.v));
@@ -434,7 +536,7 @@ footer{padding-block:28px 40px;font-size:14px;color:var(--mute)}
   }
   function bars(id,rows,o){
     const max=o.max||Math.max(...rows.flatMap(r=>r.vals.map(x=>x.v)));
-    document.getElementById(id).innerHTML=rows.map(r=>row(r,r.vals.map(x=>({thin:r.vals.length>1,inner:`<b class="${x.c||'sea'}" style="left:0;width:${x.v/max*100}%"></b>`,val:(o.pre||'')+nf(x.v,o.d)+(o.unit||'')})))).join('');
+    document.getElementById(id).innerHTML=rows.map(r=>row(r,r.vals.map(x=>({thin:r.vals.length>1,inner:`<b class="${x.c||'sea'}" style="left:0;width:${x.v/max*100}%"></b>`,val:nf(x.v,o.d)+(o.unit||'')})))).join('');
   }
   function dumb(id,rows,o){
     const p=v=>(v-o.min)/(o.max-o.min)*100;
@@ -449,108 +551,117 @@ footer{padding-block:28px 40px;font-size:14px;color:var(--mute)}
       let l=0,w=0,c='sea',val='';
       if(r.k==='s'){run=r.v;w=r.v;val=nf(r.v)}
       else if(r.k==='n'){run-=r.v;l=run;w=r.v;c='cor';val='−'+nf(r.v)}
-      else{w=run;c='sea';val=nf(run)}
+      else{w=run;val=nf(run)}
       return row(r,[{inner:`<b class="${c}" style="left:${l/max*100}%;width:${w/max*100}%"></b>`,val}]);
     }).join('');
   }
 
+  const Q3=['2026 年三季度','Q3 2026','ไตรมาส 3/2026'],JS=['2026 年 1–9 月','Jan–Sep 2026','ม.ค.–ก.ย. 2026'];
   diverge('c-div',[
-    {l:'普吉外国人公寓过户额',s:'2026 年三季度',vals:[{v:60.4,c:'buy'}]},
-    {l:'其中俄罗斯买家',s:'2026 年三季度',vals:[{v:80.3,c:'buy'}]},
-    {l:'全国外国人公寓过户额',s:'2026 年三季度',vals:[{v:-7.6,c:'buy'}]},
-    {l:'普吉游客人次',s:'2026 年 1–9 月',vals:[{v:-1.6,c:'use'}]},
-    {l:'其中外国游客',s:'2026 年 1–9 月',vals:[{v:-2.4,c:'use'}]},
-    {l:'酒店平均房价 ADR',s:'2026 年 1–9 月',vals:[{v:-4.1,c:'use'}]},
-    {l:'酒店入住率',s:'2026 年 1–9 月，百分点',vals:[{v:-0.6,c:'use',u:' 点'}]},
-    {l:'短租房源数',t:'未核实',s:'AirDNA',vals:[{v:16.8,c:'sup'}]}
+    {l:'普吉外国人公寓过户额',e:'Foreign condo transfers, Phuket',h:'มูลค่าโอนคอนโดของต่างชาติ ภูเก็ต',s:Q3,vals:[{v:60.4,c:'buy'}]},
+    {l:'其中俄罗斯买家',e:'of which Russian buyers',h:'ในจำนวนนี้ผู้ซื้อรัสเซีย',s:Q3,vals:[{v:80.3,c:'buy'}]},
+    {l:'全国外国人公寓过户额',e:'Foreign condo transfers, Thailand',h:'มูลค่าโอนคอนโดของต่างชาติ ทั่วประเทศ',s:Q3,vals:[{v:-7.6,c:'buy'}]},
+    {l:'普吉游客人次',e:'Phuket visitors',h:'นักท่องเที่ยวภูเก็ต',s:JS,vals:[{v:-1.6,c:'use'}]},
+    {l:'其中外国游客',e:'of which foreign',h:'ในจำนวนนี้ชาวต่างชาติ',s:JS,vals:[{v:-2.4,c:'use'}]},
+    {l:'酒店平均房价 ADR',e:'Hotel average daily rate',h:'ราคาห้องพักเฉลี่ย (ADR)',s:JS,vals:[{v:-4.1,c:'use'}]},
+    {l:'酒店入住率',e:'Hotel occupancy',h:'อัตราการเข้าพักโรงแรม',s:['2026 年 1–9 月，百分点','Jan–Sep 2026, percentage points','ม.ค.–ก.ย. 2026 หน่วยเป็นจุด'],vals:[{v:-0.6,c:'use',u:PT}]},
+    {l:'短租房源数',e:'Short-let listings',h:'จำนวนห้องเช่าระยะสั้น',t:'u',s:'AirDNA',vals:[{v:16.8,c:'sup'}]}
   ],{unit:'%'});
 
   bars('c-nat',[
-    {l:'俄罗斯',s:'+80.3%',vals:[{v:605,c:'sea2'},{v:1091,c:'cor'}]},
-    {l:'中国',s:'−22.7%',vals:[{v:235,c:'sea2'},{v:182}]},
-    {l:'美国',s:'+178.9%',vals:[{v:46,c:'sea2'},{v:127}]},
-    {l:'其他国籍',t:'推算',s:'约 +64%',vals:[{v:633,c:'sea2'},{v:1036}]}
+    {l:'俄罗斯',e:'Russia',h:'รัสเซีย',s:'+80.3%',vals:[{v:605,c:'sea2'},{v:1091,c:'cor'}]},
+    {l:'中国',e:'China',h:'จีน',s:'−22.7%',vals:[{v:235,c:'sea2'},{v:182}]},
+    {l:'美国',e:'United States',h:'สหรัฐฯ',s:'+178.9%',vals:[{v:46,c:'sea2'},{v:127}]},
+    {l:'其他国籍',e:'Other',h:'สัญชาติอื่น',t:'c',s:['约 +64%','≈ +64%','ราว +64%','约 +64%'],vals:[{v:633,c:'sea2'},{v:1036}]}
   ],{});
 
   bars('c-share',[
-    {l:'2018 年',vals:[{v:4.1}]},
-    {l:'2019 年',vals:[{v:5.0}]},
-    {l:'2020 年',vals:[{v:4.6}]},
-    {l:'2026 年三季度',s:'24.36 亿 / 142.06 亿',vals:[{v:17.1,c:'cor'}]}
+    {l:'2018 年',e:'2018',h:'2018',vals:[{v:4.1}]},
+    {l:'2019 年',e:'2019',h:'2019',vals:[{v:5.0}]},
+    {l:'2020 年',e:'2020',h:'2020',vals:[{v:4.6}]},
+    {l:'2026 年三季度',e:'Q3 2026',h:'ไตรมาส 3/2026',s:['24.36 亿 / 142.06 亿','THB 2,436m of 14,206m','2,436 จาก 14,206 ล้านบาท','24.36 亿 / 142.06 亿'],vals:[{v:17.1,c:'cor'}]}
   ],{unit:'%',d:1,max:20});
 
   bars('c-cr',[
-    {l:'2026 年一季度',vals:[{v:3493},{v:1665,c:'cor'}]},
-    {l:'2026 年二季度',t:'推算',vals:[{v:3381},{v:1938,c:'cor'}]},
-    {l:'2026 年三季度',s:'中国 −36.1%，俄罗斯 +49.6%',vals:[{v:2920},{v:1783,c:'cor'}]}
+    {l:'2026 年一季度',e:'Q1 2026',h:'ไตรมาส 1/2026',vals:[{v:3493},{v:1665,c:'cor'}]},
+    {l:'2026 年二季度',e:'Q2 2026',h:'ไตรมาส 2/2026',t:'c',vals:[{v:3381},{v:1938,c:'cor'}]},
+    {l:'2026 年三季度',e:'Q3 2026',h:'ไตรมาส 3/2026',s:['中国 −36.1%，俄罗斯 +49.6%','China −36.1%, Russia +49.6%','จีน −36.1% รัสเซีย +49.6%','中国 −36.1%，俄罗斯 +49.6%'],vals:[{v:2920},{v:1783,c:'cor'}]}
   ],{});
 
   bars('c-kf',[
-    {l:'2023 年',t:'推算',vals:[{v:4212},{v:3852,c:'sea2'}]},
-    {l:'2024 年',s:'上市 +148.3%',vals:[{v:10458},{v:6156,c:'sea2'}]},
-    {l:'2025 年',s:'上市 −51.7%，销售 −24.8%',vals:[{v:5073},{v:4455,c:'sea2'}]}
+    {l:'2023 年',e:'2023',h:'2023',t:'c',vals:[{v:4212},{v:3852,c:'sea2'}]},
+    {l:'2024 年',e:'2024',h:'2024',s:['上市 +148.3%','launches +148.3%','เปิดตัวใหม่ +148.3%'],vals:[{v:10458},{v:6156,c:'sea2'}]},
+    {l:'2025 年',e:'2025',h:'2025',s:['上市 −51.7%，销售 −24.8%','launches −51.7%, sales −24.8%','เปิดตัวใหม่ −51.7% ยอดขาย −24.8%'],vals:[{v:5073},{v:4455,c:'sea2'}]}
   ],{});
 
   dumb('c-zone',[
-    {l:'Bang Tao',a:30.8,b:32.7},{l:'Karon',a:21.1,b:17.9},{l:'Rawai',a:15.6,b:6.9},
-    {l:'Cherngtalay',a:12.7,b:7.5},{l:'Kamala',a:11.1,b:9.4},{l:'Surin',a:5.8,b:2.2},
-    {l:'Nai Yang',a:3.0,b:7.3},{l:'Kata',a:0,b:8.3},{l:'Layan',a:0,b:5.0},{l:'Patong',a:0,b:0.8}
+    {l:'Bang Tao',h:'บางเทา',a:30.8,b:32.7},{l:'Karon',h:'กะรน',a:21.1,b:17.9},{l:'Rawai',h:'ราไวย์',a:15.6,b:6.9},
+    {l:'Cherngtalay',h:'เชิงทะเล',a:12.7,b:7.5},{l:'Kamala',h:'กมลา',a:11.1,b:9.4},{l:'Surin',h:'สุรินทร์',a:5.8,b:2.2},
+    {l:'Nai Yang',h:'ในยาง',a:3.0,b:7.3},{l:'Kata',h:'กะตะ',a:0,b:8.3},{l:'Layan',h:'ลายัน',a:0,b:5.0},{l:'Patong',h:'ป่าตอง',a:0,b:0.8}
   ],{min:0,max:35,ca:'cor',cb:'sea',fv:r=>nf(r.a,1)+' / '+nf(r.b,1)});
 
   bars('c-inv',[
-    {l:'2025 年 6 月',s:'月去化 2.9%，约 28 个月清空',vals:[{v:10466}]},
-    {l:'2025 年底',t:'未核实',vals:[{v:12346}]},
-    {l:'2026 年 6 月',t:'未核实',s:'月去化 2.2%，约 40 个月',vals:[{v:13369,c:'cor'}]}
-  ],{unit:' 套',max:14000});
+    {l:'2025 年 6 月',e:'June 2025',h:'มิ.ย. 2025',s:['月去化 2.9%，约 28 个月清空','2.9% a month, ≈ 28 months to clear','ขายได้ 2.9% ต่อเดือน ราว 28 เดือนจึงหมด','月去化 2.9%，约 28 个月清空'],vals:[{v:10466}]},
+    {l:'2025 年底',e:'End-2025',h:'สิ้นปี 2025',t:'u',vals:[{v:12346}]},
+    {l:'2026 年 6 月',e:'June 2026',h:'มิ.ย. 2026',t:'u',s:['月去化 2.2%，约 40 个月','2.2% a month, ≈ 40 months','ขายได้ 2.2% ต่อเดือน ราว 40 เดือน','月去化 2.2%，约 40 个月'],vals:[{v:13369,c:'cor'}]}
+  ],{max:14000});
 
   bars('c-pipe',[
-    {l:'2026 年上半年实际竣工',vals:[{v:1196}]},
-    {l:'2026 年下半年计划交付',t:'未核实',vals:[{v:10233,c:'cor'}]},
-    {l:'2027 年计划交付',t:'未核实',vals:[{v:11438,c:'cor'}]}
-  ],{unit:' 套'});
+    {l:'2026 年上半年实际竣工',e:'H1 2026, actually completed',h:'ครึ่งปีแรก 2026 สร้างเสร็จจริง',vals:[{v:1196}]},
+    {l:'2026 年下半年计划交付',e:'H2 2026, planned',h:'ครึ่งปีหลัง 2026 ตามแผน',t:'u',vals:[{v:10233,c:'cor'}]},
+    {l:'2027 年计划交付',e:'2027, planned',h:'ปี 2027 ตามแผน',t:'u',vals:[{v:11438,c:'cor'}]}
+  ],{});
 
   bars('c-price',[
-    {l:'Bang Tao',s:'+8.0%',vals:[{v:283975,c:'cor'}]},{l:'Layan',s:'+5.2%',vals:[{v:197000}]},
-    {l:'Kamala',s:'+7.0%',vals:[{v:182375}]},{l:'Cherngtalay',s:'0%',vals:[{v:157500}]},
-    {l:'Kata',s:'+5.2%',vals:[{v:148250}]},{l:'Karon',s:'+3.5%',vals:[{v:147500}]},
-    {l:'Nai Yang',s:'+1.9%',vals:[{v:138030}]},{l:'Patong',s:'+6.0%',vals:[{v:125400}]},
-    {l:'Rawai',s:'+3.8%',vals:[{v:125000}]},{l:'Mai Khao',s:'+1.5%',vals:[{v:85415}]}
+    {l:'Bang Tao',h:'บางเทา',s:'+8.0%',vals:[{v:283975,c:'cor'}]},{l:'Layan',h:'ลายัน',s:'+5.2%',vals:[{v:197000}]},
+    {l:'Kamala',h:'กมลา',s:'+7.0%',vals:[{v:182375}]},{l:'Cherngtalay',h:'เชิงทะเล',s:'0%',vals:[{v:157500}]},
+    {l:'Kata',h:'กะตะ',s:'+5.2%',vals:[{v:148250}]},{l:'Karon',h:'กะรน',s:'+3.5%',vals:[{v:147500}]},
+    {l:'Nai Yang',h:'ในยาง',s:'+1.9%',vals:[{v:138030}]},{l:'Patong',h:'ป่าตอง',s:'+6.0%',vals:[{v:125400}]},
+    {l:'Rawai',h:'ราไวย์',s:'+3.8%',vals:[{v:125000}]},{l:'Mai Khao',h:'ไม้ขาว',s:'+1.5%',vals:[{v:85415}]}
   ],{});
 
   dumb('c-nr',[
-    {l:'全岛',a:139000,b:100000},{l:'Cherngtalay',a:147000,b:108000},
-    {l:'Karon',a:148000,b:103000},{l:'Rawai',a:122000,b:100000}
+    {l:'全岛',e:'Island-wide',h:'ทั้งเกาะ',a:139000,b:100000},{l:'Cherngtalay',h:'เชิงทะเล',a:147000,b:108000},
+    {l:'Karon',h:'กะรน',a:148000,b:103000},{l:'Rawai',h:'ราไวย์',a:122000,b:100000}
   ],{min:90000,max:160000,ca:'sea',cb:'cor',fv:r=>'−'+Math.round((r.a-r.b)/r.a*100)+'%'});
 
+  const FEE=['60 泰铢/㎡/月','THB 60/sqm a month','60 บาท/ตร.ม./เดือน'];
   fall('c-wl',[
-    {l:'毛租金',s:'月租 2 万，毛回报 5.33%',v:240000,k:'s'},
-    {l:'空置 1 个月',v:20000,k:'n'},{l:'管理费 10%',v:22000,k:'n'},
-    {l:'物业费',s:'60 泰铢/㎡/月',v:25200,k:'n'},{l:'维修储备 3%',v:7200,k:'n'},
-    {l:'所得税约 10%',v:21400,k:'n'},{l:'净收入',s:'净回报约 3.2%',k:'e'}
+    {l:'毛租金',e:'Gross rent',h:'ค่าเช่ารวม',s:['月租 2 万，毛回报 5.33%','THB 20,000 a month, 5.33% gross','เดือนละ 20,000 บาท ขั้นต้น 5.33%'],v:240000,k:'s'},
+    {l:'空置 1 个月',e:'One month vacant',h:'ห้องว่าง 1 เดือน',v:20000,k:'n'},
+    {l:'管理费 10%',e:'Management 10%',h:'ค่าบริหารจัดการ 10%',v:22000,k:'n'},
+    {l:'物业费',e:'Common-area fees',h:'ค่าส่วนกลาง',s:FEE,v:25200,k:'n'},
+    {l:'维修储备 3%',e:'Maintenance reserve 3%',h:'สำรองซ่อมบำรุง 3%',v:7200,k:'n'},
+    {l:'所得税约 10%',e:'Income tax ≈ 10%',h:'ภาษีเงินได้ราว 10%',v:21400,k:'n'},
+    {l:'净收入',e:'Net income',h:'รายได้สุทธิ',s:['净回报约 3.2%','net yield ≈ 3.2%','ผลตอบแทนสุทธิราว 3.2%'],k:'e'}
   ],360000);
 
   fall('c-ws',[
-    {l:'毛租金',s:'毛回报 8%',v:360000,k:'s'},
-    {l:'运营方分成 30%',v:108000,k:'n'},{l:'物业费',v:25200,k:'n'},
-    {l:'维修储备 3%',v:10800,k:'n'},{l:'预扣税 15%',v:54000,k:'n'},
-    {l:'净收入',s:'净回报约 3.6%',k:'e'}
+    {l:'毛租金',e:'Gross rent',h:'ค่าเช่ารวม',s:['毛回报 8%','8% gross','ขั้นต้น 8%'],v:360000,k:'s'},
+    {l:'运营方分成 30%',e:'Operator share 30%',h:'ส่วนแบ่งผู้บริหารห้อง 30%',v:108000,k:'n'},
+    {l:'物业费',e:'Common-area fees',h:'ค่าส่วนกลาง',v:25200,k:'n'},
+    {l:'维修储备 3%',e:'Maintenance reserve 3%',h:'สำรองซ่อมบำรุง 3%',v:10800,k:'n'},
+    {l:'预扣税 15%',e:'Withholding tax 15%',h:'ภาษีหัก ณ ที่จ่าย 15%',v:54000,k:'n'},
+    {l:'净收入',e:'Net income',h:'รายได้สุทธิ',s:['净回报约 3.6%','net yield ≈ 3.6%','ผลตอบแทนสุทธิราว 3.6%'],k:'e'}
   ],360000);
 
+  const MON_E=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],MON_T=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.'];
   const occ=[-0.9,2.3,1.7,-9.9,-0.4,-6.2,5.3,4.3,-1.7],adr=[-10.6,-4.0,-0.1,-8.8,-4.3,-2.5,6.0,1.6,4.2];
-  diverge('c-hotel',occ.map((v,i)=>({l:(i+1)+' 月',vals:[{v,c:'sea',u:' 点'},{v:adr[i],c:'cor',u:'%'}]}))
-    .concat([{l:'1–9 月合计',vals:[{v:-0.6,c:'sea',u:' 点'},{v:-4.1,c:'cor',u:'%'}]}]),{});
+  diverge('c-hotel',occ.map((v,i)=>({l:(i+1)+' 月',e:MON_E[i],h:MON_T[i],vals:[{v,c:'sea',u:PT},{v:adr[i],c:'cor',u:'%'}]}))
+    .concat([{l:'1–9 月合计',e:'Jan–Sep',h:'ม.ค.–ก.ย.',vals:[{v:-0.6,c:'sea',u:PT},{v:-4.1,c:'cor',u:'%'}]}]),{});
 
+  const AIR=ZH?1:0.01;
   bars('c-air',[
-    {l:'2024 年实际旅客',vals:[{v:1720}]},
-    {l:'2025 年实际旅客',s:'+1.5%，106,581 架次',vals:[{v:1740,c:'cor'}]},
-    {l:'现有设计容量',vals:[{v:1250,c:'gry'}]},
-    {l:'二期扩建后容量',t:'未核实',s:'约 100 亿泰铢，或 2032 年启用',vals:[{v:1800,c:'sea2'}]}
-  ],{unit:' 万'});
+    {l:'2024 年实际旅客',e:'2024 passengers',h:'ผู้โดยสารจริงปี 2024',vals:[{v:1720*AIR}]},
+    {l:'2025 年实际旅客',e:'2025 passengers',h:'ผู้โดยสารจริงปี 2025',s:['+1.5%，106,581 架次','+1.5%, 106,581 flights','+1.5%, 106,581 เที่ยวบิน','+1.5%，106,581 架次'],vals:[{v:1740*AIR,c:'cor'}]},
+    {l:'现有设计容量',e:'Current design capacity',h:'ขีดความสามารถที่ออกแบบปัจจุบัน',vals:[{v:1250*AIR,c:'gry'}]},
+    {l:'二期扩建后容量',e:'Capacity after phase 2',h:'ขีดความสามารถหลังขยายเฟส 2',t:'u',s:['约 100 亿泰铢，或 2032 年启用','≈ THB 10bn, possibly open in 2032','ราว 10,000 ล้านบาท อาจเปิดใช้ปี 2032','约 100 亿泰铢，或 2032 年启用'],vals:[{v:1800*AIR,c:'sea2'}]}
+  ],{d:ZH?0:1,unit:ZH?'':EN?'m':' ล้าน'});
 
   bars('c-src',[
-    {l:'俄罗斯',vals:[{v:832976,c:'cor'}]},
-    {l:'印度',vals:[{v:488387}]},
-    {l:'中国',s:'约为 2019 年的三成',vals:[{v:476743}]}
+    {l:'俄罗斯',e:'Russia',h:'รัสเซีย',vals:[{v:832976,c:'cor'}]},
+    {l:'印度',e:'India',h:'อินเดีย',vals:[{v:488387}]},
+    {l:'中国',e:'China',h:'จีน',s:['约为 2019 年的三成','about 30% of its 2019 level','ราว 30% ของระดับปี 2019'],vals:[{v:476743}]}
   ],{});
 }
 </script>

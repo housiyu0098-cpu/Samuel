@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html class="m-th" lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>แผนภูมิตลาดคอนโดภูเก็ต</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE work: a buyer's chartbook in three editions (Chinese-English, English, Thai), calm and exact like a financial paper's graphics desk
+   IDEA an island property chartbook; in the bilingual edition Chinese leads and English sits beneath in a quieter voice
+   PICTURE the divergence: 2026 year-on-year change, buyers' money up vs. visitors, hotel rates and rentals flat or down
+   COLOUR Andaman deep #0b3a4e band, white pages, sea #0f7c99 marks, pale sea for comparisons, coral #d9482b for Russian buyers and warnings
+   TYPE Noto Sans SC / Noto Sans / Noto Sans Thai by edition; 700 titles, 400/500 text; secondary language one step smaller in muted ink; tabular figures
+   LAYOUT laptop: title and conclusion left, key figures right, divergence chart across the band; phone: title, chart, figures, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08212c);--ink:light-dark(#0c2531,#e4edf0);--mute:light-dark(#566b74,#9db2ba);--line:light-dark(#dde6e9,#1d3a47);--trk:light-dark(#eef3f5,#0f2f3c);--panel:light-dark(#f5f1e8,#0d2a36);--sea:light-dark(#0f7c99,#4fb8d6);--sea2:light-dark(#a9d3df,#2a6a80);--coral:light-dark(#d9482b,#ff7d5e);--gry:light-dark(#9aa9af,#5d7480);--band:light-dark(#0b3a4e,#05222e);--ff:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--lh:1.65}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root.m-en{--ff:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root.m-th{--ff:"Noto Sans Thai","Noto Sans",Tahoma,system-ui,sans-serif;--lh:1.75}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/var(--lh) var(--ff);overflow-x:clip}
+a{color:var(--sea);text-underline-offset:2px}
+.en{display:block;color:var(--mute);font-size:.9em;line-height:1.5;font-weight:400;margin-top:2px}
+.ei{color:var(--mute);font-weight:400;margin-left:.3em}
+.nw{white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{background:var(--band);color:#eef6f8;padding-block:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
+.hero a{color:#8fdcf0}
+.hero .en,.hero .ei{color:#a9c4cc}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"a k" "f f";gap:0 clamp(20px,4vw,56px);align-items:start}
+.ha{grid-area:a}.hk{grid-area:k}.hfig{grid-area:f}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance;font-weight:700}
+.m-en h1{font-size:clamp(28px,3.8vw,44px);line-height:1.15}
+.m-th h1{font-size:clamp(28px,3.6vw,42px);line-height:1.35;letter-spacing:0}
+h1 .en{font-size:clamp(17px,1.7vw,21px);line-height:1.35;font-weight:500;margin-top:10px;letter-spacing:0}
+.lede{font-size:17px;margin:0 0 12px;max-width:40em;color:#d6e6eb}
+.lede.en{font-size:15px;margin:0;color:#a9c4cc}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:0}
+.kpis div{border-top:1px solid #2f6075;padding-top:8px}
+.kpis dt{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis dd{margin:4px 0 0;font-size:13px;line-height:1.5;color:#cfe1e6}
+.kpis dd .en{font-size:1em}
+.kpis .neg dt{color:#ff9a80}
+.kpis .pos dt{color:#8fdcf0}
+.hfig{margin:clamp(24px,3vw,40px) 0 0;padding-top:20px;border-top:1px solid #2f6075}
+.hero .bt{background:#123f52}
+.hero .bt i.z{background:#e9f3f6}
+.hero .bl small,.hero figcaption,.hero .lg{color:#a9c4cc}
+.hero .buy{background:#5fcbe6}
+.hero .use{background:#ff8a6b}
+.hero .sup{background:#8fa5ae}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav.toc .wrap{display:flex;gap:2px 18px;flex-wrap:wrap;padding-block:8px;font-size:14px}
+nav.toc a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--sea);text-decoration:underline}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+section{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+section.alt{background:var(--panel)}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:0 0 14px;text-wrap:balance}
+.m-th h2{line-height:1.45}
+h2 .en{font-size:clamp(15px,1.5vw,18px);font-weight:500;line-height:1.4;margin-top:6px}
+h3{font-size:17px;line-height:1.45;margin:0 0 10px}
+h3 .en{font-size:14px;font-weight:500}
+.intro{max-width:50em;margin:0 0 24px}
+.intro p{margin:0 0 12px}
+.intro p.en{font-size:14.5px;margin:-6px 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(28px,3vw,44px)}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.6}
+figcaption .en{font-size:1em;margin-top:4px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lg i.dot{border-radius:50%}
+.chart{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(7em,34%) minmax(0,1fr);gap:4px 12px;align-items:center}
+.bl{font-size:14px;line-height:1.4}
+.bl .en{font-size:12.5px;margin-top:0}
+.bl small{display:block;color:var(--mute);font-size:12.5px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:4px 8px;align-items:center}
+.bt{position:relative;height:14px;background:var(--trk);border-radius:2px}
+.bt.thin{height:9px}
+.bt b{position:absolute;top:0;bottom:0;border-radius:2px}
+.bt i.z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.bt.db{background:none;height:16px}
+.bt.db::before{content:"";position:absolute;left:0;right:0;top:7.5px;height:1px;background:var(--line)}
+.bt.db i.ln{position:absolute;top:7px;height:2px;background:var(--gry)}
+.bt.db i.dt{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--bg)}
+.bv{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sea{background:var(--sea)}.sea2{background:var(--sea2)}.cor{background:var(--coral)}.gry{background:var(--gry)}
+.tag{display:inline-block;font-size:12px;line-height:1.35;padding:0 5px;margin-left:6px;border-radius:3px;vertical-align:1px;white-space:nowrap;font-weight:400}
+.tag .ei{color:inherit;margin-left:.25em}
+.tag.u{background:light-dark(#fbe3dc,#4a2219);color:light-dark(#9b2f18,#ffb4a2)}
+.tag.c{background:light-dark(#e1eff4,#16404f);color:light-dark(#0b5a70,#9fdcef)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+th .en{font-size:12.5px}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+td .en{font-size:12.5px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:light-dark(#0b6b54,#6fd6b6);font-weight:500;white-space:nowrap}
+.part{color:light-dark(#a35a00,#ffc46b);font-weight:500;white-space:nowrap}
+.verdicts{display:grid;gap:0;margin:0}
+.verdicts div{display:grid;grid-template-columns:minmax(8em,22%) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.verdicts dt{font-weight:700}
+.verdicts dt .en{font-size:13px;font-weight:500}
+.verdicts dd{margin:0}
+.verdicts dd p{margin:0}
+.verdicts dd p.en{margin-top:6px;font-size:14.5px}
+.callout{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:24px 0 0;max-width:54em}
+.callout p{margin:0}
+.callout p.en{margin-top:8px;font-size:14.5px}
+.src{columns:2 24em;column-gap:40px;font-size:14px;padding-left:1.1em;margin:0}
+.src li{margin:0 0 8px;break-inside:avoid}
+.src .en{font-size:13px}
+footer{padding-block:28px 40px;font-size:14px;color:var(--mute)}
+footer .en{font-size:1em}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "k"}.hk{margin-top:28px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:minmax(0,1fr)}.verdicts div{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media print{nav.toc{display:none}figure,.br,tr,.verdicts div,.callout,.kpis div{break-inside:avoid}h2,h3{break-after:avoid}section{padding-block:24px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.firstChild?.textContent||h.textContent).trim():''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+<div class="wrap hgrid">
+<div class="ha">
+<h1>เงินรัสเซียพยุง<span class="nw">ยอดขายคอนโดภูเก็ต</span> แต่คลื่นส่งมอบห้อง<span class="nw">ปี 2027</span> คือบททดสอบ</h1>
+
+
+<p class="lede">ไตรมาส 3 ปี 2026 ชาวต่างชาติซื้อคอนโดในภูเก็ตรวม 2,436 ล้านบาท เพิ่มขึ้น 60.4% จากปีก่อน โดยผู้ซื้อชาวรัสเซียคิดเป็นราว 45% ตัวเลขทุกตัวในโพสต์ของ PhuketX เมื่อวันที่ 1 ธันวาคมถูกต้อง แต่ในไตรมาสเดียวกัน มูลค่าการโอนคอนโดของชาวต่างชาติทั่วประเทศลดลง 7.6% จำนวนนักท่องเที่ยวและราคาห้องพักโรงแรมในภูเก็ตอ่อนตัวลง ห้องเหลือขายยังเพิ่มขึ้น และจะมีการส่งมอบห้องจำนวนมากในปี 2027 มุมมองของเรา: ตลาดจะไม่ล่ม แต่จะเข้าสู่ช่วงที่ “ยอดขายพึ่งเงินต่างชาติ ราคาพึ่งส่วนลด” ควรซื้อห้องสร้างเสร็จแล้วหรือห้องมือสอง และประเมินด้วยผลตอบแทนสุทธิจากการปล่อยเช่าระยะยาวราว 3% ข้อมูล ณ วันที่ 5 ธันวาคม 2026</p>
+</div>
+<dl class="kpis hk">
+<div class="pos"><dt>2,436 ล้าน</dt><dd>มูลค่าโอนคอนโดของชาวต่างชาติในภูเก็ต (บาท) ไตรมาส 3/2026 เพิ่มขึ้น 60.4%</dd></div>
+<div class="pos"><dt>44.8%</dt><dd>สัดส่วนผู้ซื้อรัสเซียในมูลค่าโอนของชาวต่างชาติในภูเก็ต <span class="tag c">ประมาณการ</span></dd></div>
+<div class="neg"><dt>−7.6%</dt><dd>มูลค่าโอนคอนโดของชาวต่างชาติทั่วประเทศ ไตรมาส 3/2026</dd></div>
+<div class="neg"><dt>−4.1%</dt><dd>ราคาห้องพักเฉลี่ย (ADR) โรงแรมในภูเก็ต ม.ค.–ก.ย. 2026</dd></div>
+<div class="neg"><dt>−28%</dt><dd>ราคามัธยฐานต่อ ตร.ม. ของห้องมือสองเทียบกับโครงการใหม่ (C9, เม.ย. 2025)</dd></div>
+<div class="neg"><dt>≈3.2%</dt><dd>ผลตอบแทนสุทธิจากการปล่อยเช่าระยะยาวอย่างถูกกฎหมาย ห้อง 35 ตร.ม. ราคา 4.5 ล้านบาท <span class="tag c">ประมาณการ</span></dd></div>
+</dl>
+<figure class="hfig" id="f-div">
+<h3>เทียบปีต่อปี 2026: เงินซื้อห้องพุ่งขึ้น แต่นักท่องเที่ยวและราคาห้องพักไม่ได้ตามมา</h3>
+<div class="lg"><span><i class="buy"></i>แรงซื้อ</span><span><i class="use"></i>นักท่องเที่ยวและโรงแรม</span><span><i class="sup"></i>ซัพพลายห้องเช่าระยะสั้น</span></div>
+<div class="chart" id="c-div"></div>
+<figcaption>หน่วย: % เทียบปีก่อน อัตราการเข้าพักเป็นจุดเปอร์เซ็นต์ ที่มา: <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>, <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">ไทยรัฐ 19 พ.ย. 2026</a> (การโอน); <a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post / ททท. ภูเก็ต</a> (นักท่องเที่ยว); <a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a> (โรงแรม); <a href="https://www.airdna.co/vacation-rental-data/app/th/default/phuket/overview">AirDNA</a> (ห้องเช่าระยะสั้น)</figcaption>
+</figure>
+</div>
+</header>
+<nav aria-label="Sections" class="toc">
+<div class="wrap">
+<a href="#check">ตรวจสอบโพสต์</a><a href="#buyers">ผู้ซื้อ</a><a href="#supply">ซัพพลาย</a><a href="#prices">ราคา</a><a href="#yield">ผลตอบแทน</a><a href="#tourism">การท่องเที่ยว</a><a href="#policy">นโยบาย</a><a href="#infra">โครงสร้างพื้นฐาน</a><a href="#risks">ความเสี่ยง</a><a href="#watch">จับตาปี 2027</a><a href="#verdict">บทสรุป</a><a href="#sources">ที่มา</a>
+</div>
+</nav>
+<main>
+<section id="check">
+<div class="wrap">
+<h2>ตัวเลขในโพสต์ PhuketX ถูกต้องทั้งหมด ส่วน “แรงซื้อหลบภัยจะหนุนปี 2027” เป็นการตีความของสื่อ</h2>
+<div class="intro">
+
+
+<p>เราตรวจสอบทีละข้อกับข่าวประชาสัมพันธ์ไตรมาส 3 ของ REIC ที่เผยแพร่วันที่ 16 พฤศจิกายน และบทสัมภาษณ์รักษาการผู้อำนวยการ REIC ในไทยรัฐวันที่ 19 พฤศจิกายน ข่าวประชาสัมพันธ์ของ REIC ให้เพียงอัตราการเปลี่ยนแปลงและอันดับ ส่วนมูลค่าเป็นบาทคือตัวเลขของ REIC ที่ไทยรัฐรายงาน ตัวเลขของภูเก็ตเป็นมูลค่า ไม่ใช่จำนวนห้อง โพสต์นี้น่าจะอ้างอิง<a href="https://www.nationthailand.com/business/property/40074116">รายงานของ The Nation วันที่ 30 พฤศจิกายน</a>โดยตรง</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>ข้อความในโพสต์</th><th>ผลการตรวจสอบ</th><th>ที่มา</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ผู้ซื้อรัสเซียทั่วประเทศ 1,783 ล้านบาท +49.6% มูลค่าสูงเป็นอันดับ 2</td><td><span class="ok">ถูกต้อง</span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a> · <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>2</td><td>ภูเก็ต: ชาวต่างชาติโอน 2,436 ล้านบาท +60.4% ในจำนวนนี้รัสเซีย 1,091 ล้านบาท +80.3%</td><td><span class="ok">ถูกต้อง</span> รัสเซียคิดเป็นราว 44.8% <span class="tag c">ประมาณการ</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>3</td><td>ชลบุรี: ผู้ซื้อรัสเซีย 514 ล้านบาท (+57.3%) แซงจีนขึ้นอันดับ 1</td><td><span class="ok">ถูกต้อง</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>4</td><td>จีน 2,920 ล้านบาท −36.1% ยังเป็นอันดับ 1 ของประเทศ</td><td><span class="ok">ถูกต้อง</span></td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
+<tr><td>5</td><td>อินเดีย 669 ล้านบาท (+66.6%) อังกฤษ 563 ล้านบาท (+34.6%)</td><td><span class="ok">ถูกต้อง</span></td><td><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">Thairath</a></td></tr>
+<tr><td>6</td><td>แรงซื้อ “หลบภัย” จะหนุนตลาดปี 2027</td><td><span class="part">จริงบางส่วน</span> REIC ระบุว่าภูมิรัฐศาสตร์เป็นความเสี่ยง และคาดการณ์การโอนที่อยู่อาศัยทั่วประเทศปี 2027 ที่ 320,000 หน่วย (−1.5%) มูลค่า 871,200 ล้านบาท (−0.7%) โดยไม่ได้คาดการณ์ความต้องการของชาวต่างชาติแยกต่างหาก</td><td><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a></td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+
+
+<p>ข้อมูลที่ควรเพิ่มเมื่อแชร์ต่อมีสามข้อ: มูลค่าโอนคอนโดของชาวต่างชาติทั่วประเทศในไตรมาส 3 ลดลง 7.6% การเติบโตของภูเก็ตเกือบครึ่งมาจากผู้ซื้อสัญชาติเดียว และ REIC คาดว่าตลาดที่อยู่อาศัยทั่วประเทศปี 2027 จะลดลงเล็กน้อย</p>
+</div>
+</div>
+</section>
+<section class="alt" id="buyers">
+<div class="wrap">
+<h2>ผู้ซื้อรัสเซียคิดเป็นเกือบครึ่งของมูลค่า แต่สัญชาติอื่นก็เติบโตราว 60%</h2>
+<div class="intro">
+
+
+<p>จากเงิน 1,783 ล้านบาทที่ผู้ซื้อรัสเซียใช้ทั่วประเทศ ราว 61% อยู่ในภูเก็ต <span class="tag c">ประมาณการ</span> สัดส่วนของภูเก็ตในมูลค่าโอนคอนโดของชาวต่างชาติทั่วประเทศเพิ่มจาก 4–5% ในปี 2018–2020 เป็นราว 17% ในไตรมาส 3/2026 ข่าวประชาสัมพันธ์ของ REIC ปี 2024–2026 ไม่มีตารางรายจังหวัดแล้ว ตัวเลขปีระหว่างนั้นจึงมีเพียงจากแหล่งข่าวรอง และไม่ได้ใส่ในแผนภูมิ</p>
+</div>
+<div class="grid2">
+<figure id="f-nat">
+<h3>มูลค่าโอนของชาวต่างชาติในภูเก็ตแยกตามสัญชาติ: ไตรมาส 3/2025 เทียบกับ 3/2026</h3>
+<div class="lg"><span><i class="sea2"></i>ไตรมาส 3/2025 (คำนวณย้อนจากอัตราเติบโต)</span><span><i class="sea"></i>ไตรมาส 3/2026</span><span><i class="cor"></i>รัสเซีย</span></div>
+<div class="chart" id="c-nat"></div>
+<figcaption>หน่วย: ล้านบาท ข้อมูลปี 2026 จาก<a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">ไทยรัฐอ้างอิง REIC</a> ไตรมาส 3/2025 และ “สัญชาติอื่น” เป็นการประมาณของเรา</figcaption>
+</figure>
+<figure id="f-share">
+<h3>สัดส่วนของภูเก็ตในมูลค่าโอนคอนโดของชาวต่างชาติทั่วประเทศ</h3>
+<div class="chart" id="c-share"></div>
+<figcaption>หน่วย: % คำนวณโดยเราทั้งหมด <span class="tag c">ประมาณการ</span> ที่มา: <a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89</a> (2018–2020); <a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303</a>, <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">ไทยรัฐ</a> (ไตรมาส 3/2026)</figcaption>
+</figure>
+<figure id="f-cr">
+<h3>ทั่วประเทศ: ผู้ซื้อจีนถอยลง ผู้ซื้อรัสเซียสูงสุดในไตรมาส 2</h3>
+<div class="lg"><span><i class="sea"></i>จีน</span><span><i class="cor"></i>รัสเซีย</span></div>
+<div class="chart" id="c-cr"></div>
+<figcaption>หน่วย: ล้านบาท มูลค่าโอนคอนโดของชาวต่างชาติทั่วประเทศ ที่มา: <a href="https://www.reic.or.th/Upload/260616-PressReleaseREIC-Q1-69-01_33354_1781662138_34489.pdf">REIC PR278</a> (ไตรมาส 1), <a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289</a> (ครึ่งปีแรก ไตรมาส 2 คำนวณจากตัวเลขนี้), <a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">ไทยรัฐ</a> (ไตรมาส 3) สัดส่วนของรัสเซียในมูลค่าทั่วประเทศเพิ่มจาก 7.8% ในปี 2025 เป็น 12.6% ในไตรมาส 3/2026 <span class="tag c">ประมาณการ</span></figcaption>
+</figure>
+<figure id="f-why">
+<h3>ใครซื้อ และซื้อเพราะอะไร</h3>
+<div class="intro" style="margin:0">
+
+
+<p>ทั่วประเทศปี 2025: ผู้ซื้อจีน 4,940 หน่วย 18,585 ล้านบาท (−30.0%) รัสเซีย 1,172 หน่วย 4,773 ล้านบาท (+30.3%) ผู้ซื้ออินเดียซื้อห้องใหญ่ที่สุด เฉลี่ย 75.7 ตร.ม. ราคา 6.9 ล้านบาทต่อหน่วย ผู้ซื้ออเมริกันในไตรมาส 3/2026 รวม 935 ล้านบาท (+30.4%) ในภูเก็ต 127 ล้านบาท (+178.9%) ที่มา: <a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274</a></p>
+
+
+<p>ราคาเฉลี่ยต่อหน่วยในภูเก็ตเพิ่มจากราว 4.98 ล้านบาทในปี 2018–2019 เป็นราว 5.59 ล้านบาทในไตรมาส 1/2024 <span class="tag c">ประมาณการ</span> สูงกว่าค่าเฉลี่ยทั่วประเทศปี 2025 ที่ 4.1 ล้านบาท</p>
+
+
+<p>ปัจจัยขับเคลื่อน: The Nation ระบุว่าแรงซื้อจากรัสเซียมาจากการหาที่หลบภัยให้ทรัพย์สินในช่วงสงคราม ณ วันที่ 2 ธันวาคม ยูเครนยังไม่มีการหยุดยิง <span class="tag u">ยังไม่ยืนยัน</span> และอุปสรรคในการโอนเงินข้ามประเทศของชาวรัสเซียเป็นข้อจำกัดที่มีอยู่จริง</p>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="supply">
+<div class="wrap">
+<h2>จำนวนเปิดตัวใหม่สูงสุดในปี 2024 ลดลงครึ่งหนึ่งแล้วฟื้นขึ้น แรงกดดันกระจุกอยู่ที่การส่งมอบห้องปี 2027</h2>
+<div class="intro">
+
+
+<p>ที่ปรึกษาแต่ละรายนับต่างกัน: Knight Frank นับเฉพาะชายฝั่งตะวันตก (ไม้ขาวถึงราไวย์) Colliers นับทั้งเกาะ (ปี 2024: 14,718 ยูนิต ปี 2025: 8,372 ยูนิต คาดปี 2026 ที่ 6,000–8,000 ยูนิต, <a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post</a>) ส่วนการสำรวจของ REIC ครอบคลุมกว้างกว่านั้น ตัวเลขจากต่างแหล่งจึงนำมารวมกันไม่ได้ แต่ทิศทางตรงกัน: ณ สิ้นเดือนมิถุนายน 2025 มีห้องเหลือขาย 10,466 ยูนิต มูลค่า 88,000 ล้านบาท และอัตราการขายต่อเดือน (absorption) ลดจาก 7% ในปี 2024 เหลือ 2.9% สมาคมอสังหาริมทรัพย์ภูเก็ตยืนยันว่ายอดขายอ่อนตัวตั้งแต่ไตรมาส 1/2026</p>
+</div>
+<div class="grid2">
+<figure id="f-kf">
+<h3>คอนโดชายฝั่งตะวันตก: ปี 2025 เปิดตัวใหม่ลดลงครึ่งหนึ่ง ยอดขายก็ลดลงด้วย</h3>
+<div class="lg"><span><i class="sea"></i>เปิดตัวใหม่</span><span><i class="sea2"></i>ขายได้</span></div>
+<div class="chart" id="c-kf"></div>
+<figcaption>หน่วย: ยูนิต ที่มา: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a>, <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-2024-12106.pdf">2024</a> ปี 2023 คำนวณย้อนจากอัตราเติบโต ซัพพลายสะสม ณ สิ้นปี 2025: 42,061 ยูนิต</figcaption>
+</figure>
+<figure id="f-zone">
+<h3>รายทำเล ปี 2025: บางเทาสมดุล ส่วนราไวย์ เชิงทะเล และสุรินทร์เปิดตัวมากกว่าที่ขายได้มาก</h3>
+<div class="lg"><span><i class="dot cor"></i>สัดส่วนเปิดตัวใหม่ %</span><span><i class="dot sea"></i>สัดส่วนยอดขาย %</span></div>
+<div class="chart" id="c-zone"></div>
+<figcaption>หน่วย: % ของยอดรวมทั้งปีของชายฝั่งตะวันตก ที่มา: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a></figcaption>
+</figure>
+<figure id="f-inv">
+<h3>ห้องเหลือขายยังเพิ่มขึ้น ด้วยความเร็วปัจจุบันต้องใช้เวลากว่าสามปีจึงจะขายหมด</h3>
+<div class="chart" id="c-inv"></div>
+<figcaption>หน่วย: ยูนิต ที่มา: <a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post / REIC</a> (มิ.ย. 2025); <a href="https://www.krungsri.com/en/research/industry/industry-outlook/real-estate/housing-in-upcountry/io/io-housing-in-phuket-2026">วิจัยกรุงศรี</a> (สิ้นปี 2025); <a href="https://positioningmag.com/strategic-move/116010">Positioning / REIC</a> (มิ.ย. 2026)</figcaption>
+</figure>
+<figure id="f-pipe">
+<h3>แผนส่งมอบครึ่งปีหลัง 2026 มากกว่าที่สร้างเสร็จจริงในครึ่งปีแรกราว 8.6 เท่า</h3>
+<div class="chart" id="c-pipe"></div>
+<figcaption>หน่วย: ยูนิต ที่สร้างเสร็จครึ่งปีแรก: <a href="https://www.nationthailand.com/business/property/40073080">The Nation / CBRE</a> (ก่อสร้างล่าช้า −56.8% จากครึ่งปีก่อน) ตัวเลขตามแผน: <a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE ครึ่งปีแรก 2026</a> (เปิดเอกสารต้นฉบับไม่ได้) ส่วนใหญ่น่าจะเลื่อนไปปี 2027 ซึ่งมีโรงแรมอีก 13 แห่ง 2,192 ห้องมีแผนเปิดด้วย (<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9</a>)</figcaption>
+</figure>
+</div>
+<div class="callout">
+
+
+<p>จำนวนยูนิตที่ประกาศขายทั้งเกาะตามข้อมูลของ C9 เพิ่มขึ้นต่อเนื่อง: ไตรมาส 1/2025 มี 40,600 ยูนิต พ.ย. 2025 มี 43,481 ยูนิต และ ก.ย. 2026 มี 45,027 ยูนิต โดย 39% อยู่ในบางเทา/เชิงทะเล ในปี 2027 ทำเลเดียวกันนี้จะมีห้องขายต่อและห้องให้เช่าเพิ่มขึ้นพร้อมกัน</p>
+</div>
+</div>
+</section>
+<section class="alt" id="prices">
+<div class="wrap">
+<h2>ราคาคอนโดทั่วไป (ไม่ใช่แบรนด์เรซิเดนซ์) ทรงตัว ราคามัธยฐานห้องมือสองต่ำกว่าโครงการใหม่ราว 30%</h2>
+<div class="intro">
+
+
+<p>ภูเก็ตไม่มีดัชนีราคาคอนโดอย่างเป็นทางการ Knight Frank ระบุราคาเฉลี่ยโครงการใหม่ทั้งเกาะปี 2025 ที่ 125,000–160,000 บาทต่อ ตร.ม. โดยปี 2024 ทั้งปีเพิ่มขึ้นเพียง 0.59% ผู้พัฒนาส่วนใหญ่ให้ส่วนลดหรือของแถม 10–20% <span class="tag u">ยังไม่ยืนยัน</span> แบรนด์เรซิเดนซ์มีราคามัธยฐาน 181,000 บาทต่อ ตร.ม. สูงกว่าคอนโดทั่วไปที่ 141,000 บาทราว 28% (<a href="https://www.c9hotelworks.com/wp-content/uploads/2026/09/Thailand-Branded-Residences-Market-Review-2026.pdf">C9 2026</a>) ค่าเงินดอลลาร์ต่อบาทขึ้นจาก 30.91 ในเดือนมกราคมเป็นราว 34.0 ปลายเดือนพฤศจิกายน กำลังซื้อของผู้ซื้อที่ถือดอลลาร์จึงสูงขึ้นราว 10% <span class="tag u">ยังไม่ยืนยัน</span></p>
+</div>
+<div class="grid2">
+<figure id="f-price">
+<h3>ราคาเสนอขายเฉลี่ยของโครงการใหม่ปี 2025: บางเทาสูงราวสองเท่าของทำเลอื่น</h3>
+<div class="chart" id="c-price"></div>
+<figcaption>หน่วย: บาท/ตร.ม. ราคาเสนอขายเฉลี่ย ตัวเลขเล็กคือการเปลี่ยนแปลงเทียบปี 2024 ที่มา: <a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank 2025</a></figcaption>
+</figure>
+<figure id="f-nr">
+<h3>เมื่อขายต่อหลังรับโอน ราคามัธยฐานได้เพียงราว 70% ของโครงการใหม่</h3>
+<div class="lg"><span><i class="dot sea"></i>มัธยฐานโครงการใหม่</span><span><i class="dot cor"></i>มัธยฐานห้องมือสอง</span></div>
+<div class="chart" id="c-nr"></div>
+<figcaption>หน่วย: บาท/ตร.ม. ณ 30 เม.ย. 2025 ที่มา: <a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks พ.ค. 2025</a> ขณะนั้นมีทรัพย์มือสองประกาศขาย 7,036 ยูนิต เป็นคอนโด 3,971 ยูนิต</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="yield">
+<div class="wrap">
+<h2>ผลตอบแทนขั้นต้นที่โฆษณาคือ 8–10% แต่การปล่อยเช่าระยะยาวอย่างถูกกฎหมายให้ผลตอบแทนสุทธิราว 3%</h2>
+<div class="intro">
+
+
+<p>สื่อและผู้พัฒนามักอ้าง 8–10% รายงานปี 2024 ของ Knight Frank ระบุคอนโด 5–8% โดยไม่ระบุว่าเป็นขั้นต้นหรือสุทธิ อีกแหล่งหนึ่งประเมินไว้ 4.86% <span class="tag u">ยังไม่ยืนยัน</span> เราคำนวณจากคอนโด 35 ตร.ม. ราคา 4.5 ล้านบาท โดยใช้ราคาตลาดสำหรับต้นทุนแต่ละรายการ <span class="tag u">ยังไม่ยืนยัน</span> ผลตอบแทนที่เพิ่มขึ้น 0.4 จุดจากการเช่าระยะสั้นต้องแลกกับความเสี่ยงทางกฎหมายและอัตราว่างที่ผันผวนกว่า AirDNA นับห้องเช่าระยะสั้นในภูเก็ตได้ 29,733 รายการ (+16.8%) อัตราการเข้าพัก 56% <span class="tag u">ยังไม่ยืนยัน</span> จำนวนห้องเพิ่มเร็วกว่านักท่องเที่ยว</p>
+</div>
+<div class="grid2">
+<figure id="f-wl">
+<h3>เช่าระยะยาว: ค่าเช่าเดือนละ 20,000 บาท รายได้สุทธิราว 144,000 บาท ผลตอบแทนสุทธิราว 3.2%</h3>
+<div class="chart" id="c-wl"></div>
+<figcaption>หน่วย: บาท/ปี <span class="tag c">ประมาณการ</span> สมมติฐาน: <a href="https://baanlyy.com/thailand/phuket/rental-market">Baanlyy</a> (ค่าเช่า), <a href="https://www.siamexpatproperty.com/condo-fees-phuket-hidden-cam-secrets/">Siam Expat</a> (ค่าส่วนกลาง)</figcaption>
+</figure>
+<figure id="f-ws">
+<h3>เช่าระยะสั้น: สมมติผลตอบแทนขั้นต้น 8% รายได้สุทธิราว 162,000 บาท ผลตอบแทนสุทธิราว 3.6%</h3>
+<div class="chart" id="c-ws"></div>
+<figcaption>หน่วย: บาท/ปี <span class="tag c">ประมาณการ</span> สมมติว่าโครงการปล่อยเช่ารายวันได้อย่างถูกกฎหมาย การปล่อยเช่าคอนโดทั่วไปเป็นรายวันผิด พ.ร.บ.โรงแรม</figcaption>
+</figure>
+</div>
+<div class="callout">
+
+
+<p>ความถูกกฎหมายของการเช่าระยะสั้น: การปล่อยเช่าน้อยกว่า 30 วันยังผิดกฎหมาย วันที่ 29 กันยายน 2026 คณะรัฐมนตรีอนุมัติหลักการร่างกฎหมายธุรกิจที่พัก แต่เจ้าหน้าที่ระบุชัดว่า “จะไม่ทำให้การปล่อยเช่าคอนโดรายวันถูกกฎหมายโดยอัตโนมัติ” (<a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a>) ปฏิบัติการกวาดล้างโรงแรมเถื่อนในภูเก็ตเดือนกรกฎาคมมุ่งเป้าที่อาคารพักอาศัยและคอนโดที่ดัดแปลงเป็นโรงแรมโดยไม่มีใบอนุญาต (<a href="https://www.bangkokpost.com/thailand/general/3291335/phuket-illegal-hotel-blitz-ramps-up">Bangkok Post</a>) หากต้องการปล่อยเช่าระยะสั้น ให้ซื้อเฉพาะโครงการที่มีใบอนุญาตโรงแรมหรือมีระบบรวมห้องเช่า (rental pool) ที่ถูกกฎหมาย มิฉะนั้นให้คิดผลตอบแทนแบบเช่าระยะยาวเท่านั้น “ผลตอบแทนการันตี” มักถูกบวกไว้ในราคาขายแล้ว</p>
+</div>
+</div>
+</section>
+<section class="alt" id="tourism">
+<div class="wrap">
+<h2>นักท่องเที่ยวติดอยู่ที่ราว 14 ล้านคนต่อปี และสนามบินที่มีรันเวย์เดียวคือเพดานที่ขยับไม่ได้</h2>
+<div class="intro">
+
+
+<p>ม.ค.–ก.ย. 2026 ภูเก็ตมีนักท่องเที่ยว 10.25 ล้านคน (−1.6%) เป็นชาวต่างชาติ 7.6 ล้านคน (−2.4%) รายได้ 399,960 ล้านบาท ถึงเดือนตุลาคมใกล้ 12 ล้านคน รายได้เกิน 400,000 ล้านบาท เป็นรองเพียงกรุงเทพฯ รัสเซียยังเป็นตลาดอันดับ 1 ส่วนจีนเพิ่มขึ้น 10.75% ใน ม.ค.–ก.ย. นักท่องเที่ยวรัสเซียลดลง (ม.ค.–ก.ย. −6.14% <span class="tag u">ยังไม่ยืนยัน</span>) แต่ผู้ซื้อรัสเซียเพิ่มขึ้น ความต้องการซื้ออสังหาริมทรัพย์ กำลังแยกตัวออกจากการท่องเที่ยว ระยะเวลาพักเฉลี่ยในโรงแรมลดจาก 11 คืนเหลือ 8–9 คืน</p>
+</div>
+<div class="grid2">
+<figure id="f-hotel">
+<h3>ผลประกอบการโรงแรมรายเดือน 2026: อัตราเข้าพักทรงตัว ราคาห้องลดลงในเดือนส่วนใหญ่</h3>
+<div class="lg"><span><i class="sea"></i>อัตราเข้าพัก (จุด)</span><span><i class="cor"></i>ราคาห้องเฉลี่ย ADR (%)</span></div>
+<div class="chart" id="c-hotel"></div>
+<figcaption>เปลี่ยนแปลงเทียบปีก่อน ที่มา: <a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks 2026</a> โรงแรมที่อยู่ระหว่างพัฒนา 30 แห่ง 5,517 ห้อง เปิดในปี 2027 จำนวน 2,192 ห้อง</figcaption>
+</figure>
+<div style="display:grid;gap:36px">
+<figure id="f-air">
+<h3>ผู้โดยสารสนามบินเกินขีดความสามารถที่ออกแบบไว้แล้ว</h3>
+<div class="chart" id="c-air"></div>
+<figcaption>หน่วย: ล้านคน ที่มา: <a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post</a> (ผู้อำนวยการท่าอากาศยาน ปี 2025 เท่ากับ 96.44% ของปี 2019); <a href="https://www.nationthailand.com/news/tourism/40066296">The Nation</a> (เฟส 2 ราว 10,000 ล้านบาท เสนอขออนุมัติปี 2027) รันเวย์รองรับได้สูงสุด 25 เที่ยวบินต่อชั่วโมง</figcaption>
+</figure>
+<figure id="f-src">
+<h3>นักท่องเที่ยวจากเที่ยวบินตรง 3 อันดับแรก ม.ค.–ต.ค. 2025: รัสเซีย อินเดีย จีน</h3>
+<div class="chart" id="c-src"></div>
+<figcaption>หน่วย: คน ที่มา: <a href="https://www.bangkokpost.com/business/general/3135556/phuket-arrivals-prove-to-be-resilient">Bangkok Post / สมาคมโรงแรมไทย</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="policy">
+<div class="wrap">
+<h2>นโยบายมีแต่ตึงขึ้น: โควตาไม่เปลี่ยน การลดค่าธรรมเนียมไม่รวมชาวต่างชาติ และฟรีวีซ่าเหลือ 30 วัน</h2>
+<div class="intro">
+
+
+<p>การเปลี่ยนแปลงสำคัญที่สุดของปี 2026 คือการปราบปรามนอมินี คอนโดที่ชาวต่างชาติถือครองโดยตรงภายในโควตา 49% และชำระด้วยเงินที่โอนจากต่างประเทศไม่ได้รับผลกระทบ ที่ได้รับผลกระทบคือวิลล่าและที่ดินที่ถือผ่านบริษัทหรือในนามคนไทย ในบรรดาบริษัทกว่า 30,000 แห่งในภูเก็ต มีกว่า 600 แห่งที่มีความเสี่ยงเป็นนอมินี (<a href="https://www.nationthailand.com/news/40067671">The Nation</a>) ด้านการเมือง อนุทินเป็นนายกรัฐมนตรีควบรัฐมนตรีว่าการกระทรวงมหาดไทย สภาจะอภิปรายไม่ไว้วางใจรัฐมนตรี 18 คนในวันที่ 7–10 ธันวาคม และลงมติวันที่ 11</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>มาตรการ</th><th>สถานะ (5 ธ.ค. 2026)</th><th>ความหมายต่อผู้ซื้อต่างชาติ</th><th>ที่มา</th></tr></thead>
+<tbody>
+<tr><td>โควตาคอนโดสำหรับชาวต่างชาติ</td><td>49% ตามกฎหมายปัจจุบัน</td><td>โครงการยอดนิยมอาจเต็มโควตาเมื่อถึงวันโอน <span class="tag u">ยังไม่ยืนยัน</span></td><td><a href="https://www.nationthailand.com/business/property/40067708">The Nation</a></td></tr>
+<tr><td>เพิ่มโควตาเป็น 75%</td><td>อนุมัติหลักการ มิ.ย. 2024 แต่ไม่เคยออกเป็นกฎหมาย</td><td>อย่าคาดหวัง</td><td><a href="https://www.nationthailand.com/news/policy/40039119">The Nation</a></td></tr>
+<tr><td>สัญญาเช่า 99 ปี</td><td>ระงับเมื่อ 16 ก.ย. 2025</td><td>เช่าที่ดินยังได้เพียง 30 ปี สัญญาต่ออายุอัตโนมัติแบบ “30+30+30” ถูกศาลฎีกาวินิจฉัยว่าใช้บังคับไม่ได้ <span class="tag u">ยังไม่ยืนยัน</span></td><td><a href="https://www.nationthailand.com/news/policy/40055500">The Nation</a></td></tr>
+<tr><td>ลดค่าธรรมเนียมโอนและจดจำนองเหลือ 0.01%</td><td>เฉพาะบุคคลสัญชาติไทย ราคาไม่เกิน 7 ล้านบาท 1 ก.ค. 2026 – 30 มิ.ย. 2027</td><td>ชาวต่างชาติยังจ่ายค่าธรรมเนียมโอน 2% ภาษีธุรกิจเฉพาะ 3.3% และอากรแสตมป์ 0.5% ตามปกติ <span class="tag u">ยังไม่ยืนยัน</span></td><td><a href="https://www.thansettakij.com/economy/662733">Thansettakij</a></td></tr>
+<tr><td>มาตรการ LTV 100%</td><td>ขยายถึง 30 มิ.ย. 2027</td><td>เป็นประโยชน์เฉพาะผู้ซื้อคนไทยที่กู้สินเชื่อ</td><td><a href="https://www.bot.or.th/th/news-and-media/news/news-20260514.html">BOT</a></td></tr>
+<tr><td>ร่างกฎหมายธุรกิจที่พัก</td><td>เป็นร่าง ครม. อนุมัติหลักการ 29 ก.ย.</td><td>ไม่ได้ทำให้การเช่าคอนโดรายวันถูกกฎหมายโดยอัตโนมัติ</td><td><a href="https://www.nationthailand.com/business/economy/40072713">The Nation</a></td></tr>
+<tr><td>ฟรีวีซ่า</td><td>ตั้งแต่ 15 ก.ย. 60 ประเทศได้ฟรีวีซ่า 30 วัน รัสเซีย จีน และคาซัคสถานใช้ความตกลงทวิภาคี</td><td>อยู่ยาวด้วยฟรีวีซ่ายากขึ้น</td><td><a href="https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/">TAT</a></td></tr>
+<tr><td>วีซ่าผูกกับการซื้ออสังหาริมทรัพย์</td><td>ตั้งแต่ ต.ค. 2025 ซื้อคอนโด ≥ 3 ล้านบาท หรือเช่า ≥ 85,000 บาท/เดือน ได้วีซ่าพำนักระยะยาว 1 ปี</td><td>สิทธิพำนักผูกกับการซื้อ (รายละเอียดการปฏิบัติยังไม่ยืนยัน)</td><td><a href="https://www.bangkokpost.com/learning/advanced/3199809/buy-property-get-visa-plan-upsets-phuket-tourism-operators">Bangkok Post</a></td></tr>
+<tr><td>ปราบปรามนอมินี</td><td>ระยะที่ 3 เดือน มิ.ย.: 76 บริษัท ที่ดิน 89 แปลง 1,053 ล้านบาท หมายจับ 59 หมาย ภูเก็ต 56 แปลง ราว 231 ล้านบาท</td><td>ความเสี่ยงของวิลล่าและที่ดินที่ถือผ่านนอมินีสูงขึ้นมาก</td><td><a href="https://www.nationthailand.com/news/40067662">The Nation</a></td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="alt" id="infra">
+<div class="wrap">
+<h2>โครงสร้างพื้นฐานที่เปลี่ยนเกมจะมาหลังปี 2031 แรงหนุนมาจากเงินต่างชาติ ไม่ใช่สินเชื่อในประเทศ</h2>
+<div class="grid2">
+<div class="scroll"><table class="stack">
+<thead><tr><th>โครงการ</th><th>ขนาด</th><th>ความคืบหน้า</th><th>คาดแล้วเสร็จ</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.nationthailand.com/news/policy/40071082">อุโมงค์กะทู้–ป่าตอง</a></td><td>3.98 กม. ราว 20,000 ล้านบาท</td><td>เตรียมเสนอ ครม. เดือน ธ.ค. ยังไม่อนุมัติ เริ่มก่อสร้าง ต.ค. 2027</td><td class="n">2031-10</td></tr>
+<tr><td><a href="https://www.nationthailand.com/news/tourism/40066296">สนามบินเฟส 2</a></td><td>ราว 10,000 ล้านบาท รองรับ 12.5 → 18 ล้านคน</td><td>อยู่ระหว่างออกแบบ เสนอขออนุมัติปี 2027</td><td class="n">2032 <span class="tag u">ยังไม่ยืนยัน</span></td></tr>
+<tr><td><a href="https://www.bangkokpost.com/thailand/general/3171763/phuket-mass-transit-plan-flawed">รถไฟฟ้ารางเบาเฟส 1</a></td><td>41–42 กม. ราว 35,000 ล้านบาท</td><td>รมว.คมนาคมคัดค้าน ไม่มีกำหนดเวลา</td><td class="n">ยังไม่กำหนด</td></tr>
+<tr><td><a href="https://www.nationthailand.com/news/policy/40065862">สนามบินอันดามันแห่งใหม่</a></td><td>ราว 80,000 ล้านบาท รองรับ 22.5 ล้านคน</td><td>อยู่ในขั้นศึกษา</td><td class="n">ยังไม่กำหนด</td></tr>
+<tr><td><a href="https://www.nationthailand.com/business/property/40071924">โครงการเอกชนขนาดใหญ่</a></td><td>รวมกว่า 214,000 ล้านบาท (โรงพยาบาล ห้างสรรพสินค้า มิกซ์ยูส)</td><td>ส่วนใหญ่อยู่ระหว่างก่อสร้างหรือวางแผน</td><td class="n">2027+</td></tr>
+</tbody>
+</table></div>
+<div class="intro" style="margin:0">
+
+
+<p>การปรับมูลค่าย่านกะทู้จากอุโมงค์ป่าตอง หรือราคาพรีเมียมตามแนวรถไฟฟ้ารางเบา ต้องรออย่างน้อยห้าปี การจ่ายแพงขึ้นวันนี้เพื่อ “เรื่องเล่าโครงสร้างพื้นฐาน” จึงไม่คุ้ม</p>
+
+
+<p>เศรษฐกิจมหภาค: ธนาคารแห่งประเทศไทยลดอัตราดอกเบี้ยนโยบายจาก 1.25% เป็น 1.00% ในเดือนกุมภาพันธ์ และคงไว้เมื่อ 28 ตุลาคม คาดการณ์ GDP เติบโต 2.4% ในปี 2026 และ 2.1% ในปี 2027 (<a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">ธปท.</a>) สินเชื่อในประเทศตึงตัว: หนี้ครัวเรือน 85.2% ของ GDP อัตราการปฏิเสธสินเชื่อบ้าน 44.9% <span class="tag u">ยังไม่ยืนยัน</span> ผู้พัฒนาอสังหาริมทรัพย์ มีหุ้นกู้ครบกำหนดในปี 2026 ราว 150,000–180,000 ล้านบาท (<a href="https://www.nationthailand.com/business/property/40063724">The Nation</a>)</p>
+
+
+<p>ดังนั้นแรงซื้อคอนโดภูเก็ตแทบทั้งหมดพึ่งผู้ซื้อต่างชาติที่จ่ายเงินสด ซึ่งอธิบายว่าทำไมในไตรมาส 3 ตลาดทั่วประเทศลดลงแต่ภูเก็ตเพิ่มขึ้น</p>
+</div>
+</div>
+</div>
+</section>
+<section id="risks">
+<div class="wrap">
+<h2>ความเสี่ยงใหญ่ที่สุดคือการกระจุกตัว: สัญชาติเดียว ทำเลเดียว ปีส่งมอบเดียว</h2>
+<div class="intro">
+
+
+<p><b>สัญชาติ:</b> ผู้ซื้อรัสเซียคิดเป็นราว 45% ของมูลค่าโอนของชาวต่างชาติในภูเก็ต และขึ้นอยู่กับมาตรการคว่ำบาตร ช่องทางชำระเงิน และกฎของธนาคารกลางรัสเซีย หากมีการหยุดยิงหรือเปลี่ยนแปลงการควบคุมเงินทุน แรงซื้ออาจลดลงหรือพุ่งขึ้นอย่างฉับพลัน <b>ทำเลและปี:</b> บางเทา/เชิงทะเลมีสัดส่วน 39% ของยูนิตที่ประกาศขาย และช่วงพีกของการส่งมอบปี 2027 อาจทำให้ส่วนต่างราคาระหว่างห้องมือสองกับโครงการใหม่กว้างขึ้น <b>ผู้พัฒนาและการส่งมอบ:</b> ไทยไม่มีบัญชีเอสโครว์ (escrow) ภาคบังคับสำหรับเงินของผู้ซื้อ <span class="tag u">ยังไม่ยืนยัน</span> ผู้ซื้อก่อนสร้างเสร็จจึงได้รับความคุ้มครองน้อย <b>ภัยพิบัติและความปลอดภัย:</b> น้ำท่วมและดินถล่มวันที่ 26–29 ต.ค. กระทบกว่า 100 ครัวเรือนในป่าตอง เสียหายราว 100 ล้านบาท (<a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS</a>) เพลิงไหม้ที่ป่าตองวันที่ 16 พ.ย. มีผู้เสียชีวิต 11 ราย (<a href="https://www.thaipbsworld.com/around-thailand/572806">Thai PBS</a>) สิ่งปลูกสร้างผิดกฎหมายที่หาดฟรีดอมถูกรื้อถอนตั้งแต่ 8 พ.ย. โครงการบนเนินเขาและริมหาดต้องตรวจสอบเอกสารสิทธิ์และ EIA อย่างละเอียด</p>
+</div>
+<h3>ผู้ซื้อกลุ่มเดียวกันกำลังมองที่ไหนอีก <span class="tag u">ตัวเลขทั้งหมดยังไม่ยืนยัน</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>จุดหมาย</th><th>ตัวชี้วัดล่าสุด</th><th>การถือครองของต่างชาติ</th><th>เทียบกับภูเก็ต</th></tr></thead>
+<tbody>
+<tr><td><a href="https://thepattayanews.com/2026/11/28/november-2026overview-of-the-pattaya-condominium-market-by-ams/">พัทยา</a></td><td>เหลือขายราว 19,900 ยูนิต ต้องใช้ราว 31 เดือน</td><td>โควตา 49% เหมือนกัน</td><td>ถูกกว่าแต่ล้นตลาดเช่นกัน รัสเซียขึ้นเป็นผู้ซื้อต่างชาติอันดับ 1 ในชลบุรีแล้ว</td></tr>
+<tr><td><a href="https://www.thenationalnews.com/business/property/2026/10/07/dubai-home-sale-transactions-fall-in-third-quarter-due-to-regional-uncertainty/">ดูไบ</a></td><td>ไตรมาส 3 ซื้อขายราว 34,000 รายการ (−38%) ราว 5,230 ดอลลาร์/ตร.ม.</td><td>กรรมสิทธิ์ถาวร ได้สิทธิพำนัก</td><td>สภาพคล่องดี ราคาสูง แรงกดดันด้านซัพพลายใกล้เคียงกัน</td></tr>
+<tr><td><a href="https://magnumestate.com/blog/bali-property-market-report-2026">บาหลี</a></td><td>ราคามัธยฐานวิลล่าราว 257,000 ดอลลาร์</td><td>เช่าหรือถือผ่านบริษัทเท่านั้น</td><td>กฎระเบียบไม่แน่นอนกว่า</td></tr>
+<tr><td><a href="https://restproperty.com/article-en/statioturcii/turkey-real-estate-prices-2026-buy-or-wait/">ตุรกี</a></td><td>ชาวรัสเซียซื้อลดลงจาก 16,312 เหลือ 3,649 หน่วย</td><td>กรรมสิทธิ์ถาวร</td><td>เงินรัสเซียกำลังไหลออก</td></tr>
+<tr><td><a href="https://iconic.market/batumi/market/">บาทูมี</a></td><td>1,334–1,455 ดอลลาร์/ตร.ม. ผลตอบแทน 7.1%</td><td>กรรมสิทธิ์ถาวร</td><td>ถูกกว่า เป็นตลาดเฉพาะกลุ่มกว่า</td></tr>
+<tr><td><a href="https://www.realtique.net/en/news/market-update/43990/nha-trang-rental-market-2026-arrivals-yields-foreign-ownership/">ญาจาง เวียดนาม</a></td><td>นักท่องเที่ยว 4.6 ล้านคน</td><td>สิทธิ 50 ปี ต่างชาติไม่เกิน 30% ต่อโครงการ</td><td>ตลาดเกิดใหม่ กฎเข้มงวดกว่า</td></tr>
+</tbody>
+</table></div>
+<div class="callout">
+
+
+<p>แรงดึงดูดเงินรัสเซียของภูเก็ตส่วนหนึ่งมาจาก “ที่อื่นยากขึ้น”: แรงซื้อของรัสเซียในตุรกีหดตัว ดูไบชะลอตัว บาหลีเข้มงวดขึ้น ความได้เปรียบเชิงเปรียบเทียบนี้อาจพลิกกลับอย่างรวดเร็วหากมีการหยุดยิงหรือมาตรการคว่ำบาตรเปลี่ยนไป</p>
+</div>
+</div>
+</section>
+<section class="alt" id="watch">
+<div class="wrap">
+<h2>ตัวเลขที่ต้องจับตาในปี 2027: ปริมาณส่งมอบ ผู้ซื้อที่ไม่ใช่รัสเซีย และราคาห้องพักโรงแรม</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ตัวชี้วัด</th><th>ค่าล่าสุด</th><th>สัญญาณบวก</th><th>สัญญาณลบ</th><th>เผยแพร่</th></tr></thead>
+<tbody>
+<tr><td>REIC: มูลค่าโอนของชาวต่างชาติในภูเก็ตและสัดส่วนรัสเซีย</td><td>ไตรมาส 3/2026: 2,436 ล้านบาท (+60.4%) รัสเซียราว 45%</td><td>ผู้ซื้อที่ไม่ใช่รัสเซียยังเติบโต</td><td>มูลค่าของผู้ซื้อรัสเซียติดลบเทียบปีก่อน</td><td>รายไตรมาส ข้อมูลทั้งปีราว มี.ค.–เม.ย. 2027</td></tr>
+<tr><td>ห้องเหลือขายและอัตราการขายต่อเดือน</td><td>ครึ่งปีแรก 2026: 13,369 ยูนิต 2.2%/เดือน <span class="tag u">ยังไม่ยืนยัน</span></td><td>อัตราการขายกลับไปเกิน 4%</td><td>เหลือขายเกิน 15,000 ยูนิต</td><td>REIC/AREA ทุกครึ่งปี</td></tr>
+<tr><td>ปริมาณสร้างเสร็จและส่งมอบ</td><td>ครึ่งปีแรก 2026: 1,196 ยูนิต</td><td>การส่งมอบกระจายตัวหรือเลื่อนออกไป</td><td>ส่งมอบในปี 2027 เกิน 10,000 ยูนิต</td><td>CBRE ทุกครึ่งปี</td></tr>
+<tr><td>ส่วนต่างราคาโครงการใหม่กับห้องมือสอง</td><td>139,000 เทียบ 100,000 บาท/ตร.ม.</td><td>ส่วนต่างแคบลงต่ำกว่า 20%</td><td>ส่วนต่างเกิน 35%</td><td>C9</td></tr>
+<tr><td>ADR และอัตราเข้าพักโรงแรม</td><td>ADR −4.1% อัตราเข้าพัก −0.6 จุด</td><td>ADR กลับเป็นบวกเทียบปีก่อน</td><td>ADR ลดลงต่อเนื่องเกิน 5%</td><td>C9 รายเดือน</td></tr>
+<tr><td>นักท่องเที่ยวภูเก็ตทั้งปี</td><td>ม.ค.–ต.ค. ใกล้ 12 ล้านคน</td><td>ทั้งปีเกิน 14 ล้านคน</td><td>ทั้งปีต่ำกว่า 13 ล้านคน</td><td>ททท. / จังหวัดภูเก็ต</td></tr>
+<tr><td>ดอลลาร์/บาท</td><td>ราว 34.0</td><td>บาทอ่อนค่า</td><td>บาทแข็งค่ากว่า 31</td><td>รายวัน</td></tr>
+<tr><td>นโยบาย: โควตา กฎหมายธุรกิจที่พัก การตรวจสอบนอมินี</td><td>49%; ยังเป็นร่าง; สรุปผลเดือน ธ.ค.</td><td>มีช่องทางปล่อยเช่าคอนโดที่ถูกกฎหมายชัดเจน</td><td>ขยายการตรวจสอบไปถึงคอนโด</td><td>ครม. / รัฐสภา</td></tr>
+<tr><td>การลดค่าธรรมเนียมโอนสำหรับคนไทย</td><td>หมดอายุ 30 มิ.ย. 2027</td><td>ขยายเวลา</td><td>แรงซื้อในประเทศลดลงหลังหมดอายุ</td><td>กระทรวงการคลัง</td></tr>
+<tr><td>การหยุดยิงรัสเซีย–ยูเครนและมาตรการคว่ำบาตร</td><td>ณ 2 ธ.ค. ยังไม่หยุดยิง <span class="tag u">ยังไม่ยืนยัน</span></td><td>ยากจะคาดทิศทาง</td><td>เงินหลบภัยไหลกลับ หรือช่องทางชำระเงินถูกตัด</td><td>ได้ทุกเมื่อ</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section id="verdict">
+<div class="wrap">
+<h2>แยกตามประเภทผู้ซื้อ: ซื้อห้องสร้างเสร็จแล้ว ต่อรองโดยอิงราคามือสอง คิดผลตอบแทนแบบเช่าระยะยาว</h2>
+<dl class="verdicts">
+<div><dt>ซื้ออยู่เองและพำนักระยะยาว</dt><dd>
+
+
+<p>เป็นตลาดของผู้ซื้อ เลือกห้องมือสองหรือห้องที่สร้างเสร็จและส่งมอบแล้ว ใช้ราคามัธยฐานมือสองราว 100,000 บาทต่อ ตร.ม. เป็นหลักในการต่อรอง ราไวย์ ฉลอง และกะทู้มีสิ่งอำนวยความสะดวกครบ ด้านวีซ่า พิจารณาวีซ่าพำนักระยะยาวที่ผูกกับการซื้อ (คอนโด ≥ 3 ล้านบาท) วีซ่า LTR หรือ Thailand Privilege</p>
+</dd></div>
+<div><dt>นักลงทุนเน้นค่าเช่า</dt><dd>
+
+
+<p>ใช้ผลตอบแทนสุทธิจากการเช่าระยะยาวราว 3% เป็นเกณฑ์ จะคุ้มก็ต่อเมื่อราคาทำให้ผลตอบแทนสุทธิเกิน 4% สำหรับห้องหนึ่งห้องนอนที่ให้เช่าเดือนละ 20,000 บาท ราคาต้องต่ำกว่าราว 3.6 ล้านบาท <span class="tag c">ประมาณการ</span> การเช่าระยะสั้นให้พิจารณาเฉพาะโครงการที่มีใบอนุญาต</p>
+</dd></div>
+<div><dt>นักเก็งกำไรใบจอง</dt><dd>
+
+
+<p>เสี่ยงที่สุด ช่วงพีกของการส่งมอบปี 2027 การขายต่อต้องแข่งทั้งกับส่วนลดโครงการใหม่ของผู้พัฒนาและกับเจ้าของรายอื่น ราไวย์ เชิงทะเล สุรินทร์ และกะรน ซึ่งเปิดตัวเร็วกว่ายอดขาย เสี่ยงสูงสุด ไม่แนะนำให้เก็งกำไรใบจอง</p>
+</dd></div>
+<div><dt>ระดับหรูและแบรนด์เรซิเดนซ์</dt><dd>
+
+
+<p>พรีเมียมแบรนด์ 28% มียอดซื้อขายจริงรองรับ บางเทา/ลายันมีแรงซื้อลึกที่สุด แต่ราคาใกล้เคียงย่านใจกลางกรุงเทพฯ แล้ว ผลตอบแทนจะมาจากค่าเช่ามากกว่าการเพิ่มมูลค่า หากซื้อวิลล่าต้องตรวจสอบเอกสารสิทธิ์ที่ดินและยืนยันว่าไม่มีโครงสร้างนอมินี</p>
+</dd></div>
+</dl>
+<div class="callout">
+
+
+<p>ในปี 2026 คนซื้อห้องในภูเก็ตเพิ่มขึ้น (มูลค่าโอนของชาวต่างชาติ +60%) แต่คนที่มาพักและจ่ายค่าเช่าไม่ได้เพิ่มขึ้น (นักท่องเที่ยว −1.6%, ADR −4.1%, ห้องเช่าระยะสั้น +17%) ผู้ซื้อส่วนใหญ่เป็นชาวต่างชาติที่จ่ายเงินสดและใช้เงินกู้น้อย ผลลัพธ์ที่น่าจะเกิดขึ้นจึงไม่ใช่ตลาดล่ม แต่เป็นราคาที่ทรงตัวยาวนานและส่วนต่างระหว่างราคาโครงการใหม่กับห้องมือสองที่กว้างขึ้น ตัวชี้วัดแรกที่ต้องดูในปี 2027 ไม่ใช่จำนวนนักท่องเที่ยว แต่คือข้อมูลรายไตรมาสของ REIC ว่าผู้ซื้อสัญชาติอื่นนอกจากรัสเซียจะรับไม้ต่อได้หรือไม่</p>
+</div>
+</div>
+</section>
+<section class="alt" id="sources">
+<div class="wrap">
+<h2>แหล่งที่มาและหมายเหตุ</h2>
+<div class="intro">
+
+
+<p><span class="tag u">ยังไม่ยืนยัน</span> หมายถึงตัวเลขที่พบเฉพาะในสรุปผลการค้นหาหรือแหล่งข่าวรอง และยังไม่ได้ตรวจสอบกับเอกสารต้นฉบับ <span class="tag c">ประมาณการ</span> หมายถึงตัวเลขที่เราคำนวณจากตัวเลขที่ตรวจสอบแล้ว หน่วยเงินในแผนภูมิเป็นล้านบาท ปีทั้งหมดเป็นปี ค.ศ. (2026 = พ.ศ. 2569) รายงานฉบับเต็มภาษาจีน (พร้อมตารางข้อมูลประกอบแผนภูมิ 16 ชุดและการแก้ไข 23 รายการ) และบันทึกการวิจัย 13 ฉบับอยู่ใน<a href="https://drive.google.com/drive/folders/19r4IP7x-WGAZNsCUe4Hj8gp5tNeXPtLR">โฟลเดอร์ Google Drive</a></p>
+</div>
+<ul class="src">
+<li><a href="https://www.facebook.com/share/p/1Fvi69afhu/">โพสต์ Facebook ของ PhuketX, 1 ธ.ค. 2026</a></li>
+<li><a href="https://www.reic.or.th/Upload/2026-11-16-reic-press-release-9m-national-housing-market_40910_1794801375_53753.pdf">REIC PR303: ตลาดที่อยู่อาศัยทั่วประเทศ 9 เดือนแรกของปี 2026</a></li>
+<li><a href="https://www.thairath.co.th/money/economics/thai_economics/2973386">ไทยรัฐ 19 พ.ย. 2026: การโอนคอนโดของชาวต่างชาติแยกตามสัญชาติ</a></li>
+<li><a href="https://www.nationthailand.com/business/property/40074116">The Nation 30 พ.ย. 2026: ผู้ซื้อรัสเซียกับคอนโดไทย</a></li>
+<li><a href="https://www.reic.or.th/Upload/2026-09-11-reic-press-release-foreigner-condo-transfer-q2-h1_98385_1789114680_75513.pdf">REIC PR289: การโอนคอนโดของชาวต่างชาติ ครึ่งปีแรก 2026</a></li>
+<li><a href="https://www.reic.or.th/Upload/PressRelease260420-3_334_1776792811_99197.pdf">REIC PR274: การโอนคอนโดของชาวต่างชาติ ปี 2025</a></li>
+<li><a href="https://www.reic.or.th/Upload/PressRelease210408_56576_1617935942_74796.pdf">REIC PR89: ข้อมูลรายจังหวัด 2018–2020</a></li>
+<li><a href="https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html">คณะกรรมการนโยบายการเงิน ธปท. 28 ต.ค. 2026</a></li>
+<li><a href="https://content.knightfrank.com/research/2838/documents/en/phuket-villa-condominium-market-year-end-2025-12944.pdf">Knight Frank: ตลาดวิลล่าและคอนโดภูเก็ต สิ้นปี 2025</a></li>
+<li><a href="https://www.c9hotelworks.com/wp-content/uploads/2026/11/Phuket-Property-Hospitality-Branded-Residences-2026.pdf">C9 Hotelworks: อสังหาริมทรัพย์ โรงแรม และแบรนด์เรซิเดนซ์ภูเก็ต 2026</a></li>
+<li><a href="https://www.c9hotelworks.com/wp-content/uploads/2025/05/Phuket-Property-Market-Update-Report-May-2025.pdf">C9 Hotelworks: อัปเดตตลาดอสังหาริมทรัพย์ ภูเก็ต พ.ค. 2025</a></li>
+<li><a href="https://mktgdocs.cbre.com/2299/7b68866d-cef2-42d1-b483-000a7e5f4bd6-357448943/Phuket-Overall-Figures-H1_2026.pdf">CBRE: ตัวเลขภูเก็ต ครึ่งปีแรก 2026</a></li>
+<li><a href="https://www.bangkokpost.com/property/3110282/phuket-real-estate-cools-in-first-half">Bangkok Post: อสังหาริมทรัพย์ ภูเก็ตชะลอตัวในครึ่งปีแรก</a></li>
+<li><a href="https://www.bangkokpost.com/property/3193864/phuket-investment-poised-to-cool-further-this-year">Bangkok Post: คาดการณ์ปี 2026 ของ Colliers</a></li>
+<li><a href="https://www.nationthailand.com/business/property/40073080">The Nation: CBRE กับยูนิตสร้างเสร็จครึ่งปีแรกในภูเก็ต</a></li>
+<li><a href="https://www.bangkokpost.com/thailand/general/3341533/phuket-visitors-bring-in-nearly-b400bn">Bangkok Post: นักท่องเที่ยวและรายได้ภูเก็ต ม.ค.–ก.ย.</a></li>
+<li><a href="https://www.bangkokpost.com/thailand/general/3177944/phuket-buoyed-by-aviation-tourism-recovery">Bangkok Post: ผู้โดยสารท่าอากาศยานภูเก็ต ปี 2025</a></li>
+<li><a href="https://www.nationthailand.com/business/economy/40072713">The Nation: ร่างกฎหมายธุรกิจที่พัก</a></li>
+<li><a href="https://www.nationthailand.com/news/40067662">The Nation: การปราบปรามนอมินีเดือน มิ.ย.</a></li>
+<li><a href="https://www.thansettakij.com/economy/662733">ฐานเศรษฐกิจ: ลดค่าธรรมเนียมโอนเหลือ 0.01%</a></li>
+<li><a href="https://www.nationthailand.com/news/policy/40071082">The Nation: อุโมงค์กะทู้–ป่าตอง</a></li>
+<li><a href="https://www.thaipbsworld.com/around-thailand/571833">Thai PBS World: น้ำท่วมป่าตองเดือน ต.ค.</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">ข้อมูล ณ วันที่ 5 ธันวาคม 2026 หน้านี้เป็นการรวบรวมงานวิจัยตลาด ไม่ใช่คำแนะนำการลงทุน โปรดตรวจสอบตัวเลขที่ยังไม่ยืนยันกับแหล่งต้นฉบับก่อนนำไปใช้</div>
+</footer>
+<script>
+{
+  const LANG='th',ZH=LANG==='zhen',EN=LANG==='en',TH=LANG==='th';
+  const nf=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  const TAGS={zhen:{c:'推算 est.',u:'未核实 unverified'},en:{c:'est.',u:'unverified'},th:{c:'ประมาณการ',u:'ยังไม่ยืนยัน'}}[LANG];
+  const tag=t=>t?`<span class="tag ${t}">${TAGS[t]}</span>`:'';
+  const pick=(z,e,t)=>TH?(t??e??z):EN?(e??z):z;
+  const sub=s=>typeof s==='string'?s:ZH?(s[3]??(s[1]?s[0]+' · '+s[1]:s[0])):EN?(s[1]??s[0]):(s[2]??s[1]??s[0]);
+  const lab=r=>`<div class="bl">${pick(r.l,r.e,r.h)}${tag(r.t)}${ZH&&r.e?`<span class="en" lang="en">${r.e}</span>`:''}${r.s!=null?`<small>${sub(r.s)}</small>`:''}</div>`;
+  const row=(r,subs)=>`<div class="br">${lab(r)}<div class="sub">${subs.map(s=>`<div class="bt${s.thin?' thin':''}${s.db?' db':''}">${s.inner}</div><div class="bv">${s.val}</div>`).join('')}</div></div>`;
+  const sgn=(v,d)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+  const PT=TH?' จุด':' pt';
+
+  function diverge(id,rows,o){
+    const all=rows.flatMap(r=>r.vals.map(x=>x.v));
+    const lo=Math.min(0,...all)*1.04,hi=Math.max(0,...all)*1.04,sp=hi-lo,z=(-lo)/sp*100;
+    document.getElementById(id).innerHTML=rows.map(r=>row(r,r.vals.map(x=>{
+      const a=Math.min(x.v,0),b=Math.max(x.v,0),l=(a-lo)/sp*100,w=Math.max((b-a)/sp*100,.6);
+      return {thin:r.vals.length>1,inner:`<i class="z" style="left:${z}%"></i><b class="${x.c}" style="left:${l}%;width:${w}%"></b>`,val:sgn(x.v,1)+(x.u||o.unit||'')};
+    }))).join('');
+  }
+  function bars(id,rows,o){
+    const max=o.max||Math.max(...rows.flatMap(r=>r.vals.map(x=>x.v)));
+    document.getElementById(id).innerHTML=rows.map(r=>row(r,r.vals.map(x=>({thin:r.vals.length>1,inner:`<b class="${x.c||'sea'}" style="left:0;width:${x.v/max*100}%"></b>`,val:nf(x.v,o.d)+(o.unit||'')})))).join('');
+  }
+  function dumb(id,rows,o){
+    const p=v=>(v-o.min)/(o.max-o.min)*100;
+    document.getElementById(id).innerHTML=rows.map(r=>{
+      const x1=p(Math.min(r.a,r.b)),x2=p(Math.max(r.a,r.b));
+      return row(r,[{db:true,inner:`<i class="ln" style="left:${x1}%;width:${x2-x1}%"></i><i class="dt ${o.ca}" style="left:${p(r.a)}%"></i><i class="dt ${o.cb}" style="left:${p(r.b)}%"></i>`,val:o.fv(r)}]);
+    }).join('');
+  }
+  function fall(id,rows,max){
+    let run=0;
+    document.getElementById(id).innerHTML=rows.map(r=>{
+      let l=0,w=0,c='sea',val='';
+      if(r.k==='s'){run=r.v;w=r.v;val=nf(r.v)}
+      else if(r.k==='n'){run-=r.v;l=run;w=r.v;c='cor';val='−'+nf(r.v)}
+      else{w=run;val=nf(run)}
+      return row(r,[{inner:`<b class="${c}" style="left:${l/max*100}%;width:${w/max*100}%"></b>`,val}]);
+    }).join('');
+  }
+
+  const Q3=['2026 年三季度','Q3 2026','ไตรมาส 3/2026'],JS=['2026 年 1–9 月','Jan–Sep 2026','ม.ค.–ก.ย. 2026'];
+  diverge('c-div',[
+    {l:'普吉外国人公寓过户额',e:'Foreign condo transfers, Phuket',h:'มูลค่าโอนคอนโดของต่างชาติ ภูเก็ต',s:Q3,vals:[{v:60.4,c:'buy'}]},
+    {l:'其中俄罗斯买家',e:'of which Russian buyers',h:'ในจำนวนนี้ผู้ซื้อรัสเซีย',s:Q3,vals:[{v:80.3,c:'buy'}]},
+    {l:'全国外国人公寓过户额',e:'Foreign condo transfers, Thailand',h:'มูลค่าโอนคอนโดของต่างชาติ ทั่วประเทศ',s:Q3,vals:[{v:-7.6,c:'buy'}]},
+    {l:'普吉游客人次',e:'Phuket visitors',h:'นักท่องเที่ยวภูเก็ต',s:JS,vals:[{v:-1.6,c:'use'}]},
+    {l:'其中外国游客',e:'of which foreign',h:'ในจำนวนนี้ชาวต่างชาติ',s:JS,vals:[{v:-2.4,c:'use'}]},
+    {l:'酒店平均房价 ADR',e:'Hotel average daily rate',h:'ราคาห้องพักเฉลี่ย (ADR)',s:JS,vals:[{v:-4.1,c:'use'}]},
+    {l:'酒店入住率',e:'Hotel occupancy',h:'อัตราการเข้าพักโรงแรม',s:['2026 年 1–9 月，百分点','Jan–Sep 2026, percentage points','ม.ค.–ก.ย. 2026 หน่วยเป็นจุด'],vals:[{v:-0.6,c:'use',u:PT}]},
+    {l:'短租房源数',e:'Short-let listings',h:'จำนวนห้องเช่าระยะสั้น',t:'u',s:'AirDNA',vals:[{v:16.8,c:'sup'}]}
+  ],{unit:'%'});
+
+  bars('c-nat',[
+    {l:'俄罗斯',e:'Russia',h:'รัสเซีย',s:'+80.3%',vals:[{v:605,c:'sea2'},{v:1091,c:'cor'}]},
+    {l:'中国',e:'China',h:'จีน',s:'−22.7%',vals:[{v:235,c:'sea2'},{v:182}]},
+    {l:'美国',e:'United States',h:'สหรัฐฯ',s:'+178.9%',vals:[{v:46,c:'sea2'},{v:127}]},
+    {l:'其他国籍',e:'Other',h:'สัญชาติอื่น',t:'c',s:['约 +64%','≈ +64%','ราว +64%','约 +64%'],vals:[{v:633,c:'sea2'},{v:1036}]}
+  ],{});
+
+  bars('c-share',[
+    {l:'2018 年',e:'2018',h:'2018',vals:[{v:4.1}]},
+    {l:'2019 年',e:'2019',h:'2019',vals:[{v:5.0}]},
+    {l:'2020 年',e:'2020',h:'2020',vals:[{v:4.6}]},
+    {l:'2026 年三季度',e:'Q3 2026',h:'ไตรมาส 3/2026',s:['24.36 亿 / 142.06 亿','THB 2,436m of 14,206m','2,436 จาก 14,206 ล้านบาท','24.36 亿 / 142.06 亿'],vals:[{v:17.1,c:'cor'}]}
+  ],{unit:'%',d:1,max:20});
+
+  bars('c-cr',[
+    {l:'2026 年一季度',e:'Q1 2026',h:'ไตรมาส 1/2026',vals:[{v:3493},{v:1665,c:'cor'}]},
+    {l:'2026 年二季度',e:'Q2 2026',h:'ไตรมาส 2/2026',t:'c',vals:[{v:3381},{v:1938,c:'cor'}]},
+    {l:'2026 年三季度',e:'Q3 2026',h:'ไตรมาส 3/2026',s:['中国 −36.1%，俄罗斯 +49.6%','China −36.1%, Russia +49.6%','จีน −36.1% รัสเซีย +49.6%','中国 −36.1%，俄罗斯 +49.6%'],vals:[{v:2920},{v:1783,c:'cor'}]}
+  ],{});
+
+  bars('c-kf',[
+    {l:'2023 年',e:'2023',h:'2023',t:'c',vals:[{v:4212},{v:3852,c:'sea2'}]},
+    {l:'2024 年',e:'2024',h:'2024',s:['上市 +148.3%','launches +148.3%','เปิดตัวใหม่ +148.3%'],vals:[{v:10458},{v:6156,c:'sea2'}]},
+    {l:'2025 年',e:'2025',h:'2025',s:['上市 −51.7%，销售 −24.8%','launches −51.7%, sales −24.8%','เปิดตัวใหม่ −51.7% ยอดขาย −24.8%'],vals:[{v:5073},{v:4455,c:'sea2'}]}
+  ],{});
+
+  dumb('c-zone',[
+    {l:'Bang Tao',h:'บางเทา',a:30.8,b:32.7},{l:'Karon',h:'กะรน',a:21.1,b:17.9},{l:'Rawai',h:'ราไวย์',a:15.6,b:6.9},
+    {l:'Cherngtalay',h:'เชิงทะเล',a:12.7,b:7.5},{l:'Kamala',h:'กมลา',a:11.1,b:9.4},{l:'Surin',h:'สุรินทร์',a:5.8,b:2.2},
+    {l:'Nai Yang',h:'ในยาง',a:3.0,b:7.3},{l:'Kata',h:'กะตะ',a:0,b:8.3},{l:'Layan',h:'ลายัน',a:0,b:5.0},{l:'Patong',h:'ป่าตอง',a:0,b:0.8}
+  ],{min:0,max:35,ca:'cor',cb:'sea',fv:r=>nf(r.a,1)+' / '+nf(r.b,1)});
+
+  bars('c-inv',[
+    {l:'2025 年 6 月',e:'June 2025',h:'มิ.ย. 2025',s:['月去化 2.9%，约 28 个月清空','2.9% a month, ≈ 28 months to clear','ขายได้ 2.9% ต่อเดือน ราว 28 เดือนจึงหมด','月去化 2.9%，约 28 个月清空'],vals:[{v:10466}]},
+    {l:'2025 年底',e:'End-2025',h:'สิ้นปี 2025',t:'u',vals:[{v:12346}]},
+    {l:'2026 年 6 月',e:'June 2026',h:'มิ.ย. 2026',t:'u',s:['月去化 2.2%，约 40 个月','2.2% a month, ≈ 40 months','ขายได้ 2.2% ต่อเดือน ราว 40 เดือน','月去化 2.2%，约 40 个月'],vals:[{v:13369,c:'cor'}]}
+  ],{max:14000});
+
+  bars('c-pipe',[
+    {l:'2026 年上半年实际竣工',e:'H1 2026, actually completed',h:'ครึ่งปีแรก 2026 สร้างเสร็จจริง',vals:[{v:1196}]},
+    {l:'2026 年下半年计划交付',e:'H2 2026, planned',h:'ครึ่งปีหลัง 2026 ตามแผน',t:'u',vals:[{v:10233,c:'cor'}]},
+    {l:'2027 年计划交付',e:'2027, planned',h:'ปี 2027 ตามแผน',t:'u',vals:[{v:11438,c:'cor'}]}
+  ],{});
+
+  bars('c-price',[
+    {l:'Bang Tao',h:'บางเทา',s:'+8.0%',vals:[{v:283975,c:'cor'}]},{l:'Layan',h:'ลายัน',s:'+5.2%',vals:[{v:197000}]},
+    {l:'Kamala',h:'กมลา',s:'+7.0%',vals:[{v:182375}]},{l:'Cherngtalay',h:'เชิงทะเล',s:'0%',vals:[{v:157500}]},
+    {l:'Kata',h:'กะตะ',s:'+5.2%',vals:[{v:148250}]},{l:'Karon',h:'กะรน',s:'+3.5%',vals:[{v:147500}]},
+    {l:'Nai Yang',h:'ในยาง',s:'+1.9%',vals:[{v:138030}]},{l:'Patong',h:'ป่าตอง',s:'+6.0%',vals:[{v:125400}]},
+    {l:'Rawai',h:'ราไวย์',s:'+3.8%',vals:[{v:125000}]},{l:'Mai Khao',h:'ไม้ขาว',s:'+1.5%',vals:[{v:85415}]}
+  ],{});
+
+  dumb('c-nr',[
+    {l:'全岛',e:'Island-wide',h:'ทั้งเกาะ',a:139000,b:100000},{l:'Cherngtalay',h:'เชิงทะเล',a:147000,b:108000},
+    {l:'Karon',h:'กะรน',a:148000,b:103000},{l:'Rawai',h:'ราไวย์',a:122000,b:100000}
+  ],{min:90000,max:160000,ca:'sea',cb:'cor',fv:r=>'−'+Math.round((r.a-r.b)/r.a*100)+'%'});
+
+  const FEE=['60 泰铢/㎡/月','THB 60/sqm a month','60 บาท/ตร.ม./เดือน'];
+  fall('c-wl',[
+    {l:'毛租金',e:'Gross rent',h:'ค่าเช่ารวม',s:['月租 2 万，毛回报 5.33%','THB 20,000 a month, 5.33% gross','เดือนละ 20,000 บาท ขั้นต้น 5.33%'],v:240000,k:'s'},
+    {l:'空置 1 个月',e:'One month vacant',h:'ห้องว่าง 1 เดือน',v:20000,k:'n'},
+    {l:'管理费 10%',e:'Management 10%',h:'ค่าบริหารจัดการ 10%',v:22000,k:'n'},
+    {l:'物业费',e:'Common-area fees',h:'ค่าส่วนกลาง',s:FEE,v:25200,k:'n'},
+    {l:'维修储备 3%',e:'Maintenance reserve 3%',h:'สำรองซ่อมบำรุง 3%',v:7200,k:'n'},
+    {l:'所得税约 10%',e:'Income tax ≈ 10%',h:'ภาษีเงินได้ราว 10%',v:21400,k:'n'},
+    {l:'净收入',e:'Net income',h:'รายได้สุทธิ',s:['净回报约 3.2%','net yield ≈ 3.2%','ผลตอบแทนสุทธิราว 3.2%'],k:'e'}
+  ],360000);
+
+  fall('c-ws',[
+    {l:'毛租金',e:'Gross rent',h:'ค่าเช่ารวม',s:['毛回报 8%','8% gross','ขั้นต้น 8%'],v:360000,k:'s'},
+    {l:'运营方分成 30%',e:'Operator share 30%',h:'ส่วนแบ่งผู้บริหารห้อง 30%',v:108000,k:'n'},
+    {l:'物业费',e:'Common-area fees',h:'ค่าส่วนกลาง',v:25200,k:'n'},
+    {l:'维修储备 3%',e:'Maintenance reserve 3%',h:'สำรองซ่อมบำรุง 3%',v:10800,k:'n'},
+    {l:'预扣税 15%',e:'Withholding tax 15%',h:'ภาษีหัก ณ ที่จ่าย 15%',v:54000,k:'n'},
+    {l:'净收入',e:'Net income',h:'รายได้สุทธิ',s:['净回报约 3.6%','net yield ≈ 3.6%','ผลตอบแทนสุทธิราว 3.6%'],k:'e'}
+  ],360000);
+
+  const MON_E=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'],MON_T=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.'];
+  const occ=[-0.9,2.3,1.7,-9.9,-0.4,-6.2,5.3,4.3,-1.7],adr=[-10.6,-4.0,-0.1,-8.8,-4.3,-2.5,6.0,1.6,4.2];
+  diverge('c-hotel',occ.map((v,i)=>({l:(i+1)+' 月',e:MON_E[i],h:MON_T[i],vals:[{v,c:'sea',u:PT},{v:adr[i],c:'cor',u:'%'}]}))
+    .concat([{l:'1–9 月合计',e:'Jan–Sep',h:'ม.ค.–ก.ย.',vals:[{v:-0.6,c:'sea',u:PT},{v:-4.1,c:'cor',u:'%'}]}]),{});
+
+  const AIR=ZH?1:0.01;
+  bars('c-air',[
+    {l:'2024 年实际旅客',e:'2024 passengers',h:'ผู้โดยสารจริงปี 2024',vals:[{v:1720*AIR}]},
+    {l:'2025 年实际旅客',e:'2025 passengers',h:'ผู้โดยสารจริงปี 2025',s:['+1.5%，106,581 架次','+1.5%, 106,581 flights','+1.5%, 106,581 เที่ยวบิน','+1.5%，106,581 架次'],vals:[{v:1740*AIR,c:'cor'}]},
+    {l:'现有设计容量',e:'Current design capacity',h:'ขีดความสามารถที่ออกแบบปัจจุบัน',vals:[{v:1250*AIR,c:'gry'}]},
+    {l:'二期扩建后容量',e:'Capacity after phase 2',h:'ขีดความสามารถหลังขยายเฟส 2',t:'u',s:['约 100 亿泰铢，或 2032 年启用','≈ THB 10bn, possibly open in 2032','ราว 10,000 ล้านบาท อาจเปิดใช้ปี 2032','约 100 亿泰铢，或 2032 年启用'],vals:[{v:1800*AIR,c:'sea2'}]}
+  ],{d:ZH?0:1,unit:ZH?'':EN?'m':' ล้าน'});
+
+  bars('c-src',[
+    {l:'俄罗斯',e:'Russia',h:'รัสเซีย',vals:[{v:832976,c:'cor'}]},
+    {l:'印度',e:'India',h:'อินเดีย',vals:[{v:488387}]},
+    {l:'中国',e:'China',h:'จีน',s:['约为 2019 年的三成','about 30% of its 2019 level','ราว 30% ของระดับปี 2019'],vals:[{v:476743}]}
+  ],{});
+}
+</script>
+</body>
+</html>
